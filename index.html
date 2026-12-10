@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CyberStrażnik: Obrona Prawdy — gra o dezinformacji, cyberbezpieczeństwie i AI</title>
+<meta name="description" content="Edukacyjna gra przeglądarkowa: naucz się rozpoznawać dezinformację, oszustwa internetowe i deepfake'i. Dla dzieci, dorosłych i seniorów. Autor: Damian Kita.">
+<meta name="author" content="Damian Kita">
+<meta name="keywords" content="dezinformacja, fake news, cyberbezpieczeństwo, phishing, deepfake, sztuczna inteligencja, AI Act, gra edukacyjna, seniorzy, weryfikacja informacji">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a1120">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef2f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%233b82f6%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z%22/%3E%3Cpath d=%22M9 12l2 2 4-4%22/%3E%3C/svg%3E">
+<script>(function(){try{var s={};try{s=JSON.parse(localStorage.getItem('cs_settings')||'{}')}catch(e){}var t=s.theme||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-textsize',s.textLarge?'large':'normal');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<style>
+/* ============================================================
+   CyberStrażnik: Obrona Prawdy — arkusz stylów
+   Zmienne CSS: tryb jasny / ciemny, dwa rozmiary tekstu.
+   ============================================================ */
+
+:root {
+  --bg: #eef2f7;
+  --bg-accent: #dbe4f0;
+  --card: #ffffff;
+  --card-2: #f6f9fc;
+  --text: #16233b;
+  --text-dim: #51617a;
+  --primary: #2458c9;
+  --primary-strong: #1c449c;
+  --primary-soft: #e3ecfd;
+  --accent: #0e9f6e;
+  --accent-soft: #e0f5ec;
+  --danger: #d93838;
+  --danger-soft: #fde8e8;
+  --warn: #c47b06;
+  --warn-soft: #fdf3dd;
+  --border: #c9d5e5;
+  --shadow: 0 10px 30px rgba(22, 35, 59, 0.10);
+  --focus: #2458c9;
+  --option-bg: #ffffff;
+  --option-hover: #f0f5ff;
+  --radius: 18px;
+  --font-scale: 1;
+}
+
+[data-theme='dark'] {
+  --bg: #0a1120;
+  --bg-accent: #0d1730;
+  --card: #16223a;
+  --card-2: #1b2a47;
+  --text: #e8eefb;
+  --text-dim: #9aa9c5;
+  --primary: #6ea0ff;
+  --primary-strong: #a8c6ff;
+  --primary-soft: #1d3054;
+  --accent: #3ddc9a;
+  --accent-soft: #113b2e;
+  --danger: #ff7b7b;
+  --danger-soft: #4a1f22;
+  --warn: #ffc44d;
+  --warn-soft: #4a3613;
+  --border: #2b3c60;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --focus: #6ea0ff;
+  --option-bg: #16223a;
+  --option-hover: #20304f;
+}
+
+/* Tryb dużego tekstu (dostępność dla seniorów) */
+[data-textsize='large'] {
+  --font-scale: 1.18;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+html {
+  font-size: calc(18px * var(--font-scale));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif;
+  background: linear-gradient(160deg, var(--bg) 0%, var(--bg-accent) 100%);
+  color: var(--text);
+  line-height: 1.55;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+  color: var(--primary);
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 1.25rem;
+  width: 100%;
+}
+
+/* ---------------- Nagłówek ---------------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0 0.9rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0.4rem;
+  border-radius: 10px;
+}
+
+.brand-mark {
+  color: var(--primary);
+  display: inline-flex;
+}
+
+.brand small {
+  display: block;
+  font-weight: 600;
+  font-size: 0.62rem;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.settings {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.icon-btn:hover {
+  background: var(--option-hover);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.icon-btn.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ---------------- Karty / ekrany ---------------- */
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+.screen {
+  animation: fade-in 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero {
+  text-align: center;
+  padding: 1.75rem 1.25rem;
+  background:
+    radial-gradient(1200px 400px at 50% -10%, var(--primary-soft), transparent 70%),
+    var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.hero-icon {
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+.hero p {
+  margin: 0.6rem auto 0;
+  color: var(--text-dim);
+  max-width: 42ch;
+  font-size: 1.02rem;
+}
+
+.badge-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.9rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: var(--card-2);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+}
+
+.badge svg {
+  color: var(--primary);
+}
+
+/* ---------------- Menu trybów ---------------- */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.9rem;
+}
+
+.menu-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  text-align: left;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  cursor: pointer;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+  min-height: 96px;
+}
+
+.menu-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  background: var(--option-hover);
+}
+
+.menu-btn .menu-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.08rem;
+}
+
+.menu-btn .menu-title svg {
+  color: var(--primary);
+}
+
+.menu-btn p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.88rem;
+}
+
+.menu-btn .menu-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+
+/* ---------------- Przyciski ---------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: none;
+  border-radius: 14px;
+  padding: 0.85rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.2s ease, background 0.2s ease;
+  min-height: 3rem;
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+[data-theme='dark'] .btn-primary {
+  color: #0a1120;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn-secondary {
+  background: var(--card-2);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--option-hover);
+}
+
+.btn-ghost {
+  background: none;
+  color: var(--text-dim);
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 2.5rem;
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+}
+
+.btn-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ---------------- Lista poziomów ---------------- */
+.level-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.level-btn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  color: var(--text);
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+  width: 100%;
+}
+
+.level-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  background: var(--option-hover);
+}
+
+.level-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.level-num {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.level-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.level-info h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.level-info p {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.level-meta {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--warn);
+}
+
+.stars svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.stars svg.empty {
+  color: var(--border);
+}
+
+/* ---------------- Ekran gry (quiz) ---------------- */
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.quiz-progress-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.lives {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.lives svg {
+  color: var(--primary);
+}
+
+.lives svg.lost {
+  color: var(--border);
+  opacity: 0.6;
+}
+
+.streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 800;
+  color: var(--warn);
+  font-size: 0.9rem;
+}
+
+.progressbar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.progressbar > div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  align-self: flex-start;
+}
+
+.question-text {
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin: 0.35rem 0 0;
+  line-height: 1.4;
+}
+
+.difficulty {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  font-weight: 600;
+  align-self: flex-start;
+}
+
+/* Karta wiadomości (scam) */
+.message-card {
+  background: var(--card-2);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.message-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.message-head svg {
+  color: var(--primary);
+}
+
+.message-sender {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.message-bubble {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  font-size: 0.98rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.message-subject {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Odpowiedzi */
+.options {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 700px) {
+  .options.two-col {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-align: left;
+  background: var(--option-bg);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 0.95rem 1.05rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+  min-height: 3.4rem;
+  line-height: 1.4;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--option-hover);
+  transform: translateY(-1px);
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+.option-key {
+  flex-shrink: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.option-btn.correct {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.option-btn.correct .option-key {
+  background: var(--accent);
+  color: #fff;
+}
+
+.option-btn.wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.option-btn.wrong .option-key {
+  background: var(--danger);
+  color: #fff;
+}
+
+.option-btn.dimmed {
+  opacity: 0.55;
+}
+
+/* Feedback */
+.feedback {
+  border-radius: 16px;
+  padding: 1.05rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  animation: fade-in 0.3s ease;
+}
+
+.feedback.good {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+}
+
+.feedback.bad {
+  background: var(--danger-soft);
+  border: 1.5px solid var(--danger);
+}
+
+.feedback-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.feedback.good .feedback-title {
+  color: var(--accent);
+}
+
+.feedback.bad .feedback-title {
+  color: var(--danger);
+}
+
+.feedback p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.source-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  color: var(--text-dim);
+}
+
+.source-box a {
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.source-box svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--primary);
+}
+
+/* ---------------- Wyniki ---------------- */
+.results {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.results .rank-icon {
+  color: var(--warn);
+}
+
+.results h2 {
+  margin: 0.1rem 0 0;
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+}
+
+.results .rank-sub {
+  color: var(--text-dim);
+  max-width: 46ch;
+  margin: 0 auto;
+}
+
+.score-big {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.score-sub {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.stat-box {
+  background: var(--card-2);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 0.7rem 0.5rem;
+}
+
+.stat-box .stat-num {
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--text);
+}
+
+.stat-box .stat-label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+/* ---------------- Treści informacyjne ---------------- */
+.prose h3 {
+  margin: 1.2rem 0 0.4rem;
+  font-size: 1.12rem;
+}
+
+.prose h3:first-child {
+  margin-top: 0;
+}
+
+.prose p,
+.prose li {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.prose ul {
+  padding-left: 1.2rem;
+  margin: 0.4rem 0;
+}
+
+.prose li {
+  margin: 0.35rem 0;
+}
+
+.source-group {
+  margin-top: 1.4rem;
+}
+
+.source-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.6rem;
+  font-size: 1.02rem;
+}
+
+.source-group h3 svg {
+  color: var(--primary);
+}
+
+.source-item {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 0.55rem;
+  background: var(--card-2);
+}
+
+.source-item a {
+  font-weight: 700;
+  font-size: 0.93rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  text-decoration: none;
+}
+
+.source-item a:hover {
+  text-decoration: underline;
+}
+
+.source-item a svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.source-item p {
+  margin: 0.25rem 0 0;
+  font-size: 0.83rem;
+  color: var(--text-dim);
+}
+
+.screen-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.screen-title svg {
+  color: var(--primary);
+}
+
+.back-row {
+  margin-bottom: 0.4rem;
+}
+
+.about-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--primary-soft);
+  border: 1.5px solid var(--primary);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+}
+
+.about-author .author-avatar {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+[data-theme='dark'] .about-author .author-avatar {
+  color: #0a1120;
+}
+
+.about-author .author-name {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.about-author .author-links {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.chip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  text-decoration: none;
+}
+
+.chip-link:hover {
+  border-color: var(--primary);
+}
+
+/* ---------------- Stopka ---------------- */
+.footer {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.footer a {
+  font-weight: 700;
+}
+
+.footer .footer-note {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+}
+
+/* ---------------- Drobne ---------------- */
+.hint-text {
+  font-size: 0.83rem;
+  color: var(--text-dim);
+  text-align: center;
+  margin: 0.4rem 0 0;
+}
+
+.skip-note {
+  background: var(--warn-soft);
+  border: 1.5px solid var(--warn);
+  border-radius: 12px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+@media (max-width: 480px) {
+  .app-shell {
+    padding: 0.5rem 0.7rem 1rem;
+  }
+
+  .card {
+    padding: 1.1rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .btn-row .btn {
+    width: auto;
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+window.__GAME_DATA__ = {"CATEGORIES":{"dezinformacja":{"name":"Dezinformacja i manipulacja","short":"Dezinformacja","icon":"megaphone"},"cyber":{"name":"Cyberbezpieczeństwo","short":"Cyber","icon":"shield"},"ai":{"name":"Sztuczna inteligencja","short":"AI","icon":"cpu"},"weryfikacja":{"name":"Weryfikacja informacji","short":"Weryfikacja","icon":"search"}},"QUESTIONS":[{"id":"D1","category":"dezinformacja","type":"single","difficulty":1,"question":"Jaka jest różnica między dezinformacją a misinformacją?","options":["Misinformacja to fałszywa informacja przekazywana bez złej intencji, a dezinformacja to celowe wprowadzanie w błąd","To dwa synonimy — oba słowa oznaczają to samo","Misinformacja dotyczy tylko tematów zdrowotnych","Dezinformacja to każdy przebiegły reklamowy zapis"],"correct":0,"explanation":"Kluczowa jest intencja: misinformacja jest fałszywa, ale przekazywana w dobrej wierze (np. ktoś sam się myli i podaje dalej), natomiast dezinformacja jest tworzona i rozpowszechniana celowo, żeby wprowadzić odbiorców w błąd.","source":{"name":"EUvsDisinfo (Unia Europejska)","url":"https://euvsdisinfo.eu"}},{"id":"D2","category":"dezinformacja","type":"single","difficulty":2,"question":"Unijny projekt EUvsDisinfo działa od 2015 roku. Ile przypadków dezinformacji zebrał i obalił (stan na grudzień 2026)?","options":["Blisko 20 tysięcy przypadków","Około 2 tysiące przypadków","Dokładnie 200 przypadków","Ponad milion przypadków"],"correct":0,"explanation":"Baza EUvsDisinfo to jedyna tak otwarta, przeszukiwalna baza przypadków dezinformacji na świecie — uważnie zbliża się do 20 tysięcy udokumentowanych i obalonych przypadków (w chwili tworzenia gry ponad 19,8 tys.). Prowadzi ją zespół East StratCom Task Force służby dyplomacji UE.","source":{"name":"EUvsDisinfo — baza przypadków","url":"https://euvsdisinfo.eu/disinformation-cases/"}},{"id":"D3","category":"dezinformacja","type":"single","difficulty":1,"question":"Nagłówek brzmi: „SZOKUJĄCY SEKRET! Nie uwierzysz, co się stało — KLIKNIJ NATYCHMIAST!”. Jaka to technika?","options":["Clickbait — wabienie ciekawością i emocjami zamiast informowania","Cytowanie źródeł naukowych","Zwyczajna informacja prasowa","Analiza danych statystycznych"],"correct":0,"explanation":"Clickbait („przynęda na kliknięcia”) obiecuje sensację, ale nie mówi nic konkretnego. Celem jest wymuszenie kliknięcia i zasięgów, a nie przekazanie prawdziwej informacji. Nagłówki pisane wielkimi literami z wykrzyknikami to częsty znak niskiej jakości treści.","source":{"name":"Demagog — techniki manipulacji","url":"https://demagog.org.pl/analizy_i_raporty/jak-nie-dac-sie-manipulacji-2-popularne-techniki-manipulacji/"}},{"id":"D4","category":"dezinformacja","type":"single","difficulty":2,"question":"„Kto nie jest z nami, jest przeciwko nam. Masz tylko dwa wybory.” Jak nazywa się ta technika manipulacji?","options":["Fałszywy dylemat — udawanie, że istnieją tylko dwie możliwości","Kozioł ofiarny","Komora echa","Odwrócenie ciężaru dowodu"],"correct":0,"explanation":"Fałszywy dylemat (fałszywa alternatywa) polega na przedstawianiu złożonej rzeczywistości tak, jakby istniały tylko dwie skrajne opcje — a przecież między nimi zwykle mieści się wiele innych rozwiązań i stanowisk.","source":{"name":"Demagog — techniki manipulacji","url":"https://demagog.org.pl/analizy_i_raporty/jak-nie-dac-sie-manipulacji-2-popularne-techniki-manipulacji/"}},{"id":"D5","category":"dezinformacja","type":"single","difficulty":2,"question":"Złożony problem społeczny tłumaczony wyłącznie „winą jednej grupy ludzi” to technika zwana…","options":["Kozioł ofiarny — szukanie prostego winnego dla złożonego problemu","Strategia śledzia","Efekt aureoli","Zasada wzajemności"],"correct":0,"explanation":"Kozioł ofiarny to zrzucenie odpowiedzialności za złożone, wieloprzyczynowe problemy na jedną osobę lub grupę. Manipulatorzy wykorzystują naszą naturalną tendencję do szukania prostych wyjaśnień — a przy okazji budują nienawiść wobec wybranego celu.","source":{"name":"Demagog — techniki manipulacji","url":"https://demagog.org.pl/analizy_i_raporty/jak-nie-dac-sie-manipulacji-2-popularne-techniki-manipulacji/"}},{"id":"D6","category":"dezinformacja","type":"single","difficulty":2,"question":"Wciśnięcie odbiorców w atmosferę zagrożenia i schemat „MY kontra ONI” to…","options":["Syndrom oblężonej twierdzy","Zasada wzajemności","Efekt aureoli","Prawo Parkinsona"],"correct":0,"explanation":"Syndrom oblężonej twierdzy polega na budowaniu atmosfery strachu i oblężenia, żeby zjednoczyć „swoich” przeciwko „wrogom”. Prowadzi to do polaryzacji społecznej i utrudnia spokojną, rzeczową dyskusję.","source":{"name":"Demagog — techniki manipulacji","url":"https://demagog.org.pl/analizy_i_raporty/jak-nie-dac-sie-manipulacji-2-popularne-techniki-manipulacji/"}},{"id":"D7","category":"dezinformacja","type":"tf","difficulty":2,"question":"Wpisy pełne słów odwołujących się do emocji i moralności („zło”, „wojna”, „niszczą”) osiągają zasięgi nawet o ok. 20% większe niż neutralne.","options":["Prawda","Fałsz"],"correct":0,"explanation":"Prawda. Badania cytowane przez Demagoga wskazują, że język odwołujący się do emocji i moralności zwiększa zasięg treści o około 20%. To dlatego manipulatorzy grają na strachu, gniewie i oburzeniu — emocje wyłączają krytyczne myślenie i zachęcają do udostępniania.","source":{"name":"Demagog — język emocji","url":"https://demagog.org.pl/analizy_i_raporty/jak-nie-dac-sie-manipulacji-2-popularne-techniki-manipulacji/"}},{"id":"D8","category":"dezinformacja","type":"tf","difficulty":2,"question":"Z raportu NASK wynika, że to seniorzy powyżej 60. roku życia są grupą NAJbardziej odporną na narracje spiskowe.","options":["Prawda","Fałsz"],"correct":0,"explanation":"Prawda — i to przeczy stereotypom! Raport NASK pokazał, że seniorzy 60+ wykazują największą odporność na narracje spiskowe, a mniej odporni są młodzi dorośli. Odporność na dezinformację nie zależy więc od wieku, tylko m.in. od nawyków weryfikacji informacji.","source":{"name":"NASK — raport „Paradoks spiskowy”","url":"https://www.nask.pl/aktualnosci/badania-nie-spiski-raport-nask-o-tym-kto-wierzy-w-teorie-spiskowe"}},{"id":"D9","category":"dezinformacja","type":"single","difficulty":2,"question":"Badanie „Polacy nie dają się nabierać na dezinformację?” sprawdziło m.in. pokolenie Z. Jaki odsetek młodych nie rozpoznaje fake newsów w mediach społecznościowych?","options":["Około 58%","Około 5%","Około 95%","Żaden — młodzi rozpoznają zawsze"],"correct":0,"explanation":"Według badania aż 58% osób z pokolenia Z nie potrafi rozpoznać fake newsa w mediach społecznościowych. Młodość i biegłość techniczna nie dają automatycznie odporności na manipulację — dlatego edukacja medialna jest ważna w każdym wieku.","source":{"name":"PAP — wyniki badania","url":"https://www.pap.pl/aktualnosci/badanie-pokolenie-z-i-seniorzy-szczegolnie-narazeni-na-dezinformacje"}},{"id":"D10","category":"dezinformacja","type":"tf","difficulty":3,"question":"Badanie opublikowane w czasopiśmie „Science” (MIT, 2018) wykazało, że fałszywe wiadomości rozprzestrzeniają się w mediach społecznościowych SZYBCIEJ niż prawdziwe.","options":["Prawda","Fałsz"],"correct":0,"explanation":"Prawda. W gigantycznym badaniu ok. 126 tys. historii tweetowanych przez ok. 3 mln ludzi fałszywe wiadomości miały ok. 70% większą szansę na podanie dalej, a prawdziwym historiom dotarcie do 1 500 osób zajmowało ok. 6 razy więcej czasu. Nowość i emocje sprzyjają fałszywkom.","source":{"name":"MIT News — badanie „False news spreads faster”","url":"https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308"}},{"id":"D11","category":"dezinformacja","type":"single","difficulty":2,"question":"„Komora echa” (echo chamber) to sytuacja, w której…","options":["Otaczamy się wyłącznie treściami i opiniami zgodnymi z własnymi poglądami","Wiadomości grają dźwięk powiadomienia","Sieć przestaje działać","Wszyscy mówią prawdę"],"correct":0,"explanation":"W komorze echa (inaczej: bańce filtra) algorytmy i nasze wybory sprawiają, że widzimy głównie to, co potwierdza nasze przekonania. To obniża odporność na dezinformację — dlatego warto celowo czytać różne, rzetelne źródła.","source":{"name":"EUvsDisinfo (Unia Europejska)","url":"https://euvsdisinfo.eu"}},{"id":"D12","category":"dezinformacja","type":"single","difficulty":1,"question":"Pokazywanie wyłącznie tych faktów, które pasują do czyjejś tezy, a pomijanie niewygodnych, to…","options":["Cherry picking (wybieranie wisienek)","Pełna analiza danych","Reguła fair play","Metoda naukowa"],"correct":0,"explanation":"Cherry picking to selektywne dobieranie faktów. Nawet prawdziwe liczby mogą wprowadzać w błąd, jeśli pokaże się tylko te, które pasują do tezy. Pytanie „czego mi nie pokazano?” jest jednym z najlepszych pytań świadomego odbiorcy.","source":{"name":"Demagog — techniki manipulacji","url":"https://demagog.org.pl/analizy_i_raporty/jak-nie-dac-sie-manipulacji-2-popularne-techniki-manipulacji/"}},{"id":"D13","category":"dezinformacja","type":"tf","difficulty":1,"question":"Jeśli wpis ma tysiące polubień i udostępnień, to znaczy, że jest prawdziwy.","options":["Prawda","Fałsz"],"correct":1,"explanation":"Fałsz. Popularność nie świadczy o prawdziwości — fałszywe wiadomości potrafią rozchodzić się szybciej niż prawdziwe, bo grają na emocjach. Liczba polubień to zasięg, nie dowód. O prawdziwości przesądzają źródła i fakty, nie lajki.","source":{"name":"Demagog — jak nie dać się manipulacji","url":"https://demagog.org.pl/"}},{"id":"C1","category":"cyber","type":"single","difficulty":1,"question":"Co to jest phishing?","options":["Wyłudzanie danych (haseł, danych karty) za pomocą fałszywych wiadomości i stron podszywających się pod zaufane instytucje","Program do łowienia ryb w internecie","Szyfrowanie danych na dysku","Rodzaj gry sieciowej"],"correct":0,"explanation":"Phishing („łowienie” haseł) to oszustwo, w którym przestępcy udają bank, kuriera, urząd czy portal, by wyłudzić dane logowania lub dane karty. W 2024 r. sam CERT Polska otrzymał ponad 235 tys. zgłoszeń phishingu w polskich sieciach.","source":{"name":"CERT Polska — raport roczny 2024","url":"https://cert.pl/posts/2025/04/raport-roczny-2024/"}},{"id":"C2","category":"cyber","type":"single","difficulty":1,"question":"Które hasło jest najbezpieczniejsze?","options":["Długie hasło-wymówka z kilku losowych słów, unikalne dla każdego konta (np. „Zielony-Brzoza7-Kubek-Piorun!”)","Haslo123","Imię dziecka + rok urodzenia","„12345678”"],"correct":0,"explanation":"Długość to najważniejsza cecha hasła. Łatwe do zapamiętania hasło-wymówka z kilku losowych słów jest trudne do złamania, a zarazem proste do wpisania — to rozwiązanie polecane m.in. przez CERT Polska. Najlepiej trzymać unikalne hasła w menedżerze haseł i włączyć logowanie dwuskładnikowe.","source":{"name":"CERT Polska — kompendium o hasłach","url":"https://cert.pl/edukacja/kompendium-o-haslach/"}},{"id":"C3","category":"cyber","type":"single","difficulty":2,"question":"Czym jest uwierzytelnianie dwuskładnikowe (2FA)?","options":["Logowanie dwoma „składnikami”: hasłem oraz np. kodem z aplikacji lub SMS-a","Podawanie hasła dwa razy","Dwa różne hasła do tego samego konta","Logowanie tylko z dwóch urządzeń"],"correct":0,"explanation":"Dwuskładnikowe logowanie (2FA/MFA) łączy coś, co znasz (hasło), z czymś, co posiadasz (telefon z kodem, klucz). Nawet jeśli oszust poznat twoje hasło, bez drugiego składnika nie wejdzie na konto. To jedna z najskuteczniejszych zabezpieczeń — włączaj ją wszędzie, zwłaszcza w banku i poczcie.","source":{"name":"CERT Polska — baza wiedzy","url":"https://cert.pl/"}},{"id":"C4","category":"cyber","type":"tf","difficulty":2,"question":"W 2024 roku CERT Polska otrzymał ponad 600 tysięcy zgłoszeń incydentów — o ok. 62% więcej niż rok wcześniej.","options":["Prawda","Fałsz"],"correct":0,"explanation":"Prawda. Rok 2024 był rekordowy: ponad 600 tys. zgłoszeń przekłada się na ponad 100 tys. potwierdzonych incydentów. Skala zagrożeń rośnie z każdym rokiem, dlatego podstawy cyberhigieny warto znać — niezależnie od wieku.","source":{"name":"CERT Polska — raport roczny 2024","url":"https://cert.pl/posts/2025/04/raport-roczny-2024/"}},{"id":"C5","category":"cyber","type":"single","difficulty":2,"question":"Co to jest ransomware?","options":["Złośliwe oprogramowanie, które szyfruje pliki ofiary i żąda okupu za ich odblokowanie","Antywirus od Microsoftu","Program do odzyskiwania skasowanych zdjęć","Rodzaj karty graficznej"],"correct":0,"explanation":"Ransomware (wirus krypto-szkodnik) blokuje dostęp do plików, a przestępcy żądają okupu. Najważniejsza ochrona to regularne kopie zapasowe (najlepiej offline lub w chmurze), aktualizacje systemu i nieotwieranie podejrzanych załączników.","source":{"name":"CERT Polska — baza wiedzy","url":"https://cert.pl/"}},{"id":"C6","category":"cyber","type":"single","difficulty":2,"question":"Przelano pieniądze na konto oszusta. Co robić NAJPIERW?","options":["Natychmiast zadzwonić na infolinię banku, by zablokować płatność i konto, a potem zgłosić przestępstwo na policję (112 / 997)","Poczekać, aż pieniądze same wrócą","Napisać do oszusta i prosić o zwrot","Nic nie da się zrobić — ukryć sprawę przed rodziną"],"correct":0,"explanation":"Czas działa na wagę złotego: natychmiastowe zgłoszenie bankowi daje szansę zatrzymać przelew. Potem zgłoś sprawę na policję (112 lub 997); oszustwa internetowe możesz dodatkowo zgłosić do CERT Polska (incident@cert.pl). Nie czekaj i nie wstydź się — oszuści to zawodowcy, którzy oszukiwali tysiące ludzi.","source":{"name":"Policja — ostrzeżenia o oszustwach","url":"https://policja.pl/"}},{"id":"C7","category":"cyber","type":"tf","difficulty":3,"question":"Fałszywe okienka „CAPTCHA” na stronach oszustów mogą nakłonić ofiarę do wykonania szkodliwych poleceń na własnym komputerze.","options":["Prawda","Fałsz"],"correct":0,"explanation":"Prawda. CERT Polska opisuje oszustwa, w których fałszywe okienko „dokończ CAPTCHA” prosi np. o wciśnięcie skrótów klawiszowych, które wklejają i uruchamiają złośliwe polecenia. Jeśli strona żąda nietypowych działań przy weryfikacji — to sygnał ostrzegawczy.","source":{"name":"CERT Polska — fałszywe testy CAPTCHA","url":"https://cert.pl/"}},{"id":"C8","category":"cyber","type":"tf","difficulty":2,"question":"Prawdziwy pracownik banku może poprosić cię telefonicznie o podanie kodu BLIK, PIN-u lub hasła, „by zablokować oszustów”.","options":["Prawda","Fałsz"],"correct":1,"explanation":"Fałsz — to podręcznikowy sygnał oszustwa. Pracownik banku NIGDY nie prosi o hasła, PIN-y, kody BLIK ani instalowanie aplikacji do zdalnego dostępu. Prawdziwy „konsultant” nie ma problemu z tym, że odłożysz słuchawkę i oddzwonisz na oficjalny numer z karty lub strony banku.","source":{"name":"KNF / CSIRT KNF — ostrzeżenia","url":"https://cebrf.knf.gov.pl/"}},{"id":"C9","category":"cyber","type":"single","difficulty":3,"question":"Gdzie w Polsce można zgłosić podejrzaną stronę phishingową?","options":["CERT Polska — na adres incident@cert.pl lub przez formularz na cert.pl","Do gazety lokalnej","Nikdzie — wystarczy skasować wiadomość","Na tablicy osiedlowej"],"correct":0,"explanation":"Zgłoszenie do CERT Polska (incident@cert.pl) pomaga zablokować fałszywe strony i chroni innych. Warto też używać przycisku „zgłoś phishing” w przeglądarce i pocztach. Im szybsze zgłoszenie, tym mniej osób da się oszukać.","source":{"name":"CERT Polska — zgłaszanie incydentów","url":"https://cert.pl/zglos/"}},{"id":"C10","category":"cyber","type":"tf","difficulty":1,"question":"Reklama internetowa, w której sławny inwestor „gwarantuje 30% zysku miesięcznie”, to niemal na pewno oszustwo.","options":["Prawda","Fałsz"],"correct":0,"explanation":"Prawda. „Gwarantowane” wysokie zyski to znak firmowy fałszywych inwestycji — CERT Polska corocznie opisuje tysiące takich przypadków. Często oszuści używają wypowiedzi deepfake wygenerowanych z twarzy znanych osób. Pamiętaj: jeśli brzmi zbyt pięknie, by było prawdziwe — nie jest prawdziwe.","source":{"name":"CERT Polska — fałszywe inwestycje","url":"https://cert.pl/"}},{"id":"S1","category":"cyber","type":"scam","difficulty":1,"channel":"SMS","from":"„DHL Express”","message":"Twoja paczka zostala zatrzymana w magazynie. Prosze doplacic 3,99 zl za weryfikacje adresu: https://dhl-pl-skladka24.top","options":["To oszustwo — nie klikam i zgłaszam","Ta wiadomość wygląda na bezpieczną"],"correct":0,"explanation":"Czerwone flagi: nikt nie żąda dopłaty kilku złotych za „weryfikację adresu” (kurierzy dopłat pobierają u kuriera lub w punkcie), link prowadzi do fałszywej domeny (.top, nie dhl.com), a cel to dane twojej karty. CERT Orange Polska odnotował masowe wyłudzenia rzekomych opłat 3,99 zł.","source":{"name":"CERT Orange Polska / DHL — ostrzeżenia","url":"https://cert.orange.pl/ostrzezenia/falszywy-sms-dhl-wyludzenie-danych-karty/"}},{"id":"S2","category":"cyber","type":"scam","difficulty":1,"channel":"SMS","from":"„Bank”","message":"Wykryto podejrzana transakcje na kwote 1 499 zl. Aby zablokowac konto, potwierdz dane: https://bank-weryfikacja-24.click","options":["To oszustwo — nie klikam i zgłaszam","Ta wiadomość wygląda na bezpieczną"],"correct":0,"explanation":"Czerwone flagi: banki NIE wysyłają linków do blokowania konta, a nazwa nadawcy SMS łatwo podszywana. Zawsze loguj się przez oficjalną aplikację lub stronę wpisaną ręcznie — i sprawdź, czy taka transakcja w ogóle istnieje.","source":{"name":"CERT Polska — (nie)bezpieczne płatności","url":"https://cert.pl/"}},{"id":"S3","category":"cyber","type":"scam","difficulty":2,"channel":"OLX — czat","from":"„Anna K.”","message":"Dzien dobry, biore przedmiot! Zalozylam konto na OLX-Platnosci.com — prosze wpisac tam swoj e-mail i telefon, przesle link do platnosci za produkt.","options":["To oszustwo — nie klikam i zgłaszam","Ta wiadomość wygląda na bezpieczną"],"correct":0,"explanation":"Czerwone flagi: OLX nie prowadzi serwisu „OLX-Platnosci.com” i nie wymaga potwierdzania transakcji przez zewnętrzne linki — ostrzega o tym sama policja. Łamana polszczyzna i pośpiech to dodatkowe sygnały. Sprzedaż niech kończy się w oficjalnej aplikacji OLX.","source":{"name":"Policja — ostrzeżenia o oszustwach na OLX","url":"https://policja.pl/"}},{"id":"S4","category":"cyber","type":"scam","difficulty":2,"channel":"Telefon","from":"„Policjant”","message":"Dzień dobry, policja. Pański syn spowodował wypadek i został zatrzymany. […] [słaby głos „syna”]: Tato, pilnie potrzebuję 15 000 zł na kaucję. Nie mów nikomu, to sprawa tajna.","options":["To oszustwo — nie klikam i zgłaszam","Ta wiadomość wygląda na bezpieczną"],"correct":0,"explanation":"To klasyczna „metoda na wnuczka”, wzmocniona klonowanym głosem AI. Prawdziwa policja nie prosi o pilny przelew i nie każe nikomu mówić. Obrona: przerwij rozmowę, oddzwoń do bliskiego na jego znany numer i po prostu zapytaj, czy wszystko w porządku.","source":{"name":"KNF — metoda na wnuczka z deepfake","url":"https://cebrf.knf.gov.pl/metoda-na-wnuczka/"}},{"id":"S5","category":"cyber","type":"scam","difficulty":2,"channel":"E-mail","from":"loteria@nagrody-online24.net","subject":"Gratulacje! Wygrałeś nowy telefon!","message":"Zostałeś wybrany w dzisiejszym losowaniu! Aby odebrać nagrodę, podaj numer karty płatniczej i datę ważności w formularzu na naszej stronie.","options":["To oszustwo — nie klikam i zgłaszam","Ta wiadomość wygląda na bezpieczną"],"correct":0,"explanation":"Nie da się wygrać w loterii, w której nie brało się udziału. Podanie danych karty kończy się prawdziwymi obciążeniami. Fałszywe nagrody to jedna z najstarszych technik oszustów internetowych — opisuje je CERT Polska w bazie wiedzy.","source":{"name":"CERT Polska — bezpieczne zakupy w internecie","url":"https://cert.pl/"}},{"id":"S6","category":"cyber","type":"scam","difficulty":1,"channel":"SMS","from":"numer banku (oficjalny)","message":"Przypominamy: rata kredytu 512 zł zostanie pobrana 14.12. Wiadomość nie wymaga odpowiedzi. Szczegóły w aplikacji banku.","options":["To oszustwo — nie klikam i zgłaszam","Ta wiadomość wygląda na bezpieczną"],"correct":1,"explanation":"Ta wiadomość nie zawiera linku, nie prosi o dane ani o pilne działanie — i taka jest typowa forma prawdziwych powiadomień banku. Zasada pozostaje jednak ta sama: w razie wątpliwości zawsze loguj się do banku przez oficjalną aplikację, nie przez linki.","source":{"name":"CERT Polska — (nie)bezpieczne płatności","url":"https://cert.pl/"}},{"id":"S7","category":"cyber","type":"scam","difficulty":3,"channel":"Wideorozmowa","from":"„Prezes firmy”","message":"Cześć! Przelew 800 000 zł na nowe konto dostawcy musi iść natychmiast — to poufna sprawa, nie konsultuj jej z księgowością. Widzisz mnie na wideo, więc wiesz, że to ja.","options":["To oszustwo — nie klikam i zgłaszam","Ta wiadomość wygląda na bezpieczną"],"correct":0,"explanation":"To schemat „oszustwa na szefa” (CEO fraud), często z deepfake — na wideorozmowie może być kilkanaście pozornie prawdziwych osób, a wszystkie wygenerowane. W Hongkongu w 2024 r. firma Arup straciła w ten sposób ok. 25 mln dolarów. Zawsze potwierdzaj takie przelewy drugim kanałem (telefon na znany numer).","source":{"name":"CNN — przypadek Arup (25 mln USD)","url":"https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html"}},{"id":"S8","category":"cyber","type":"scam","difficulty":2,"channel":"E-mail","from":"kurier@inpost-dostawa24.net","subject":"Twoja przesyłka oczekuje","message":"Twoja przesyłka czeka w oddziale. Potwierdź odbiór i opłać opłatę magazynową — szczegóły w załączniku: Potwierdzenie_odbioru.exe","options":["To oszustwo — nie klikam i zgłaszam","Ta wiadomość wygląda na bezpieczną"],"correct":0,"explanation":"Prawdziwi kurierzy nie przysyłają programów jako załączników (.exe). Otwarcie takiego pliku może zainfekować komputer złośliwym oprogramowaniem (np. kradnącym dane bankowe). Fałszywe załączniki to jeden z głównych wektorów ataków opisywanych przez CERT Polska.","source":{"name":"CERT Polska — fałszywe załączniki w mailach","url":"https://cert.pl/"}},{"id":"S9","category":"cyber","type":"scam","difficulty":3,"channel":"Telefon","from":"„Konsultant banku”","message":"Wykryliśmy próbę włamania na Pana konto. Proszę zainstalować aplikację do zdalnej pomocy (AnyDesk) i podać kody z SMS-a, aby zablokować oszustów.","options":["To oszustwo — nie klikam i zgłaszam","Ta wiadomość wygląda na bezpieczną"],"correct":0,"explanation":"To „fałszywy konsultant”: instalacja aplikacji zdalnego dostępu daje oszustom pełną kontrolę nad twoim urządzeniem, a kody z SMS-a otwierają im dostęp do konta. Prawdziwy bank nigdy o to nie prosi. Odkładaj słuchawkę i oddzwoń na oficjalny numer.","source":{"name":"CERT Polska — fałszywi konsultanci","url":"https://cert.pl/"}},{"id":"S10","category":"cyber","type":"scam","difficulty":1,"channel":"E-mail","from":"Marek (znajomy)","subject":"Spotkanie","message":"Cześć! Czy jutro o 17 zdążysz na kawę w naszym miejscu? Chcę omówić wakacyjne plany. Pozdrawiam!","options":["To oszustwo — nie klikam i zgłaszam","Ta wiadomość wygląda na bezpieczną"],"correct":1,"explanation":"Brak linków, załączników, pośpiechu i próśb o dane — zwykła, naturalna wiadomość od znajomego. Uwaga jednak: konta znajomych też bywają przejmowane, więc gdy nagle zacznie prosić o pieniądze lub kliknięcie w link — potwierdź z nim rozmową telefoniczną.","source":{"name":"CERT Polska — baza wiedzy","url":"https://cert.pl/"}},{"id":"A1","category":"ai","type":"single","difficulty":1,"question":"Co to jest deepfake?","options":["Fałszywe, ale realistyczne nagranie wideo lub audio, wygenerowane przez sztuczną inteligencję","Rodzaj nowego telefonu","Nazwa prawdziwego filmu dokumentalnego","Program do czyszczenia dysku"],"correct":0,"explanation":"Deepfake to treść syntetyczna: AI potrafi „przykleić” czyjąś twarz do wideo albo sklonować głos z kilku sekund próbki. Technologia ta bywa używana kreatywnie i rozrywkowo, ale też do oszustw i dezinformacji — dlatego tak ważne jest, by umieć ją rozpoznawać.","source":{"name":"Europol — „Facing reality? Law enforcement and the challenge of deepfakes”","url":"https://www.europol.europa.eu/cms/sites/default/files/documents/Europol_Innovation_Lab_Facing_Reality_Law_Enforcement_And_The_Challenge_Of_Deepfakes.pdf"}},{"id":"A2","category":"ai","type":"single","difficulty":2,"question":"W 2024 r. w Hongkongu pracownik firmy Arup przesłał pieniądze po wideorozmowie z „dyrektorem finansowym” wygenerowanym przez AI. Ile wyniosła strata?","options":["Około 25 milionów dolarów","Około 25 tysięcy dolarów","Około 250 dolarów","Nic — oszustwo wykryto przed przelewem"],"correct":0,"explanation":"Strata wyniosła ok. 25 mln dolarów (25,6 mln wg późniejszych analiz). Oszuści użyli deepfake, by udawać CFO i wielu „kolegów” na wideorozmowie. Sprawa pokazuje, że nawet wideo „na własne oczy” nie jest już dowodem tożsamości — kluczowe jest potwierdzanie drugim kanałem.","source":{"name":"CNN — „Finance worker pays out $25 million after video call with deepfake CFO”","url":"https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html"}},{"id":"A3","category":"ai","type":"single","difficulty":2,"question":"Jaka jest najskuteczniejsza obrona przed oszustwem „na wnuczka” z klonowanym głosem AI?","options":["Przerwać rozmowę i oddzwonić na dobrze znany numer bliskiej osoby","Ufać rozmowie, bo głos brzmi autentycznie","Podać pieniądze szybko, by zdążyć przed „kaucją”","Zapytać oszustów, czy to na pewno oni"],"correct":0,"explanation":"Zawodowa rada KNF i ekspertów: przerwij, nie podejmuj decyzji pod presją czasu i oddzwoń na znany numer. Dziesięć sekund zdrowego dystansu pokonuje najnowocześniejszy deepfake. Dodatkowo ustalcie w rodzinie „hasło bezpieczeństwa” do sprawdzenia tożsamości.","source":{"name":"KNF — metoda na wnuczka z deepfake","url":"https://cebrf.knf.gov.pl/metoda-na-wnuczka/"}},{"id":"A4","category":"ai","type":"single","difficulty":1,"question":"Ile poziomów ryzyka systemów AI wyróżnia unijne rozporządzenie AI Act?","options":["Cztery: niedopuszczalne, wysokie, ograniczone (z obowiązkiem przejrzystości) i minimalne","Dwa: dobre i złe","Dziesięć","Żaden — AI nie podlega regulacjom"],"correct":0,"explanation":"AI Act (pierwsze na świecie tak kompleksowe prawo o AI) klasyfikuje systemy według czterech poziomów ryzyka: od zakazanych praktyk, przez systemy wysokiego ryzyka, po systemy wymagające tylko ujawnienia, że mówimy z AI.","source":{"name":"Komisja Europejska — AI Act (art. 6)","url":"https://ai-act-service-desk.ec.europa.eu/pl/ai-act/article-6"}},{"id":"A5","category":"ai","type":"tf","difficulty":2,"question":"AI Act zakazuje stosowania systemów AI do punktacji społecznej (social scoring) prowadzącej do dyskryminujących decyzji wobec ludzi.","options":["Prawda","Fałsz"],"correct":0,"explanation":"Prawda. Punktacja społeczna — ocenianie ludzi na podstawie zachowań i „punktów zaufania” łącząca dane z różnych sfer życia — należy w AI Act do praktyk zakazanych (niedopuszczalne ryzyko). Podobnie zakazano np. manipulacyjnych systemów AI wywołujących szkody.","source":{"name":"Komisja Europejska — AI Act, art. 5 (praktyki zakazane)","url":"https://ai-act-service-desk.ec.europa.eu/pl/ai-act/article-5"}},{"id":"A6","category":"ai","type":"tf","difficulty":2,"question":"Zgodnie z AI Act chatbot ma obowiązek jasno informować, że rozmawiamy ze sztuczną inteligencją, a nie z człowiekiem.","options":["Prawda","Fałsz"],"correct":0,"explanation":"Prawda. Obowiązki przejrzystości wymagają oznaczania systemów AI tak, by użytkownik wiedział, że interakcja jest prowadzona przez maszynę. To chroni m.in. przed fałszywymi „doradcami”, udającymi pracowników firm czy organy publiczne.","source":{"name":"AI Act — obowiązki przejrzystości","url":"https://ai-act-service-desk.ec.europa.eu/pl/ai-act/article-50"}},{"id":"A7","category":"ai","type":"tf","difficulty":2,"question":"AI Act wymaga, by deepfake — sztucznie wygenerowane wideo, zdjęcia, głos — były wyraźnie oznaczane jako treści stworzone przez AI.","options":["Prawda","Fałsz"],"correct":0,"explanation":"Prawda — to jeden z obowiązów przejrzystości. Podobnie teksty publiczne generowane przez AI do informowania muszą być oznaczane jako automatyczne. Cel jest prosty: każdy ma prawo wiedzieć, czy to, co widzi i słyszy, jest prawdziwe, czy syntetyczne.","source":{"name":"AI Act — obowiązki przejrzystości","url":"https://ai-act-service-desk.ec.europa.eu/pl/ai-act/article-50"}},{"id":"A8","category":"ai","type":"tf","difficulty":3,"question":"AI Act zakazuje używania AI do rozpoznawania emocji pracowników w miejscu pracy i uczniów w szkołach.","options":["Prawda","Fałsz"],"correct":0,"explanation":"Prawda. Rozpoznawanie emocji w pracy i edukacji wskazano wśród praktyk zakazanych (wyjątki dotyczą m.in. uzasadnionych przypadków medycznych czy bezpieczeństwa). Podobnie zakazano masowego skanowania twarzy z internetu i monitoringu, by budować bazy danych o ludziach.","source":{"name":"AI Act — art. 5, praktyki zakazane (wytyczne KE)","url":"https://ai-act-service-desk.ec.europa.eu/pl/ai-act/article-5"}},{"id":"A9","category":"ai","type":"single","difficulty":2,"question":"Czym są „halucynacje” modeli językowych (chatbotów AI)?","options":["Podawaniem fałszywych, wymyślonych informacji, które brzmią bardzo wiarygodnie","Błędem ekranu","Zawieszeniem się komputera","Sposobem szkolenia informatyków"],"correct":0,"explanation":"Modele AI potrafią „zmyślać” fakty, cytaty, rozprawy sądowe czy adresy — spokojnie, płynnie i z pełnym przekonaniem. Europol wskazuje to jako poważne ryzyko: nigdy nie traktuj odpowiedzi chatbota jako zweryfikowanego faktu i sprawdzaj kluczowe informacje w źródłach.","source":{"name":"Europol — raport o ChatGPT i dużych modelach językowych (2023)","url":"https://www.europol.europa.eu/publications-events/publications/2023-redacted-europol-report-impact-of-chatgpt-and-large-language-models-law-enforcement"}},{"id":"A10","category":"ai","type":"single","difficulty":2,"question":"Skąd oszuści biorą próbkę głosu bliskiej osoby do sklonowania przez AI?","options":["Z publicznych nagrań (np. w mediach społecznościowych) lub dzwoniąc wcześniej jako „ankieterzy”","Wyłącznie z filmów kinowych","Z zapisów w urzędach — dostępnych dla każdego","Nie da się sklonować głosu"],"correct":0,"explanation":"Wystarczy krótka próbka głosu z filmiku na portalu społecznościowym czy nagrania „ankiety” telefonicznej, by AI odwzorowało barwę głosu. Dlatego właśnie warto ograniczać publiczne nagrania z głosem bliskich i ustalić rodzinne „hasło bezpieczeństwa”.","source":{"name":"KNF — metoda na wnuczka z deepfake","url":"https://cebrf.knf.gov.pl/metoda-na-wnuczka/"}},{"id":"A11","category":"ai","type":"tf","difficulty":1,"question":"Sztuczna inteligencja może służyć zarówno dobrym celom (np. wspieranie lekarzy w diagnozach), jak i przestępczym (np. generowanie fałszywych nagrań deepfake).","options":["Prawda","Fałsz"],"correct":0,"explanation":"Prawda — i o tym jest ta gra. Ta sama technologia, która pomaga w medycynie, tłumaczeniach czy dostępności, bywa nadużywana przez przestępców do wyłudzeń i dezinformacji. Różnicę robi to, w czyich rękach AI się znajduje i czy potrafimy rozpoznać jej nadużycia.","source":{"name":"Europol — Facing reality (deepfakes)","url":"https://www.europol.europa.eu/cms/sites/default/files/documents/Europol_Innovation_Lab_Facing_Reality_Law_Enforcement_And_The_Challenge_Of_Deepfakes.pdf"}},{"id":"A12","category":"ai","type":"single","difficulty":3,"question":"Według analizy Parlamentu Europejskiego liczba filmów deepfake w sieci wzrosła w latach 2019–2023 o około…","options":["550%","5%","50 000%","Nie zmieniła się"],"correct":0,"explanation":"Analizy cytowane przez Parlament Europejski wskazują wzrost o ok. 550% w latach 2019–2023. Deepfake stają się tańsze i łatwiejsze w użyciu, dlatego zasada „potwierdź drugim kanałem” jest dziś ważniejsza niż kiedykolwiek.","source":{"name":"Parlament Europejski (EPRS) — Information manipulation in the age of generative AI","url":"https://www.europarl.europa.eu/RegData/etudes/BRIE/2025/779259/EPRS_BRI(2025)779259_EN.pdf"}},{"id":"W1","category":"weryfikacja","type":"single","difficulty":2,"question":"W metodzie SIFT litera „I” (Investigate) oznacza…","options":["Zbadaj źródło — sprawdź, kto i dlaczego publikuje tę informację","Zignoruj wpis","Wyślij dalej","Zgłoś administratorowi"],"correct":0,"explanation":"SIFT to cztery kroki: Stop (zatrzymaj się), Investigate the source (zbadaj źródło), Find trusted coverage (znajdź lepsze pokrycie w zaufanych mediach), Trace claims (dotrzyj do oryginalnego kontekstu). Prosty schemat stworzony przez badacza Mike’a Caulfielda, skutecznie uczy weryfikacji.","source":{"name":"Mike Caulfield — metoda SIFT (The Four Moves)","url":"https://hapgood.us/2019/06/19/sift-the-four-moves/"}},{"id":"W2","category":"weryfikacja","type":"tf","difficulty":2,"question":"Pierwszy krok metody SIFT to zatrzymanie się (STOP) — zanim zareagujesz emocjonalnie i udostępnisz.","options":["Prawda","Fałsz"],"correct":0,"explanation":"Prawda. Zaskakująca treść uruchamia emocje, a te wyłączają krytyczne myślenie. Dlatego pierwszy krok to po prostu przerwa: zauważ swoje zdziwienie lub oburzenie i dopiero potem weryfikuj.","source":{"name":"Mike Caulfield — metoda SIFT","url":"https://hapgood.us/2019/06/19/sift-the-four-moves/"}},{"id":"W3","category":"weryfikacja","type":"single","difficulty":3,"question":"Na czym polega „lateral reading” (czytanie „w bok”), stosowane przez zawodowych fact-checkerów?","options":["Ocenia się stronę, otwierając nowe karty i sprawdzając, co niezależne źródła mówią o tym portalu i autorze","Czyta się tekst bardzo szybko, po skosie","Czyta się tylko nagłówki","Sprawdza się, czy artykuł ma zdjęcia"],"correct":0,"explanation":"Badania Stanfordu (Wineburg i McGrew) pokazały, że fact-checkerzy nie oceniają strony „od środka”, tylko natychmiast opuszczają ją i sprawdzają reputację źródła w innych miejscach sieci. To właśnie lateral reading — jedna z najskuteczniejszych strategii weryfikacji.","source":{"name":"Stanford (SHEG) — badania nad lateral reading","url":"https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-study-finds"}},{"id":"W4","category":"weryfikacja","type":"single","difficulty":1,"question":"W sieci krąży sensacyjne zdjęcie z podpisem o „wczorajszej powodzi”. Jak najszybciej sprawdzić, czy jest prawdziwe?","options":["Wykonać odwrotne wyszukiwanie obrazem (np. Google Obraz, TinEye), by znaleźć oryginał i jego datę","Udostępnić z dopiskiem „sprawdźcie!”","Ufać, skoro zdjęcie wygląda realistycznie","Zapytać autora posta, czy to prawda"],"correct":0,"explanation":"Odwrotne wyszukiwanie obrazem w sekundach pokazuje, gdzie zdjęcie pojawiło się wcześniej. Bardzo często „wczorajsze” zdjęcia okazują się latami starszymi ujęciami z zupełnie innych miejsc. To jedno z najprostszych i najskuteczniejszych narzędzi weryfikacji.","source":{"name":"EUvsDisinfo — przewodniki weryfikacji","url":"https://euvsdisinfo.eu/"}},{"id":"W5","category":"weryfikacja","type":"tf","difficulty":1,"question":"„UDOSTĘPNIJ ZANIM USUŃĄ!!!” pisane wielkimi literami, z błędami i wykrzyknikami, to częsty znak manipulacji.","options":["Prawda","Fałsz"],"correct":0,"explanation":"Prawda. Pośpiech, wielkie litery i zakaz dyskusji („zanim usuną”, „media milczą”) mają wyłączyć refleksję i wymusić udostępnienie. Rzetelne informacje nie boją się chwili zastanowienia — dezinformacja tak.","source":{"name":"Demagog — jak nie dać się manipulacji","url":"https://demagog.org.pl/"}},{"id":"W7","category":"weryfikacja","type":"single","difficulty":1,"question":"Która polska inicjatywa zawodowo weryfikuje wypowiedzi polityków i fake newsy?","options":["Demagog (demagog.org.pl)","Wszystkie fora internetowe","Kwejk","Losowe konta na X (Twitterze)"],"correct":0,"explanation":"Demagog to polska organizacja fact-checkerska, od lat weryfikująca wypowiedzi publiczne i fake newsy. Warto zapamiętać kilka zaufanych adresów fact-checkingowych — i sprawdzać sensacyjne wiadomości właśnie tam, zanim się je udostępni.","source":{"name":"Demagog","url":"https://demagog.org.pl/"}},{"id":"W8","category":"weryfikacja","type":"single","difficulty":2,"question":"Link z SMS-a prowadzi do domeny „bank-pl-24.click”. Co to powinno ci powiedzieć?","options":["Domena jest podejrzana — prawdziwy bank używa oficjalnej domeny (np. bank.pl), a nie losowych końcówek","Nowy, lepszy serwis banku","Domena nie ma znaczenia","Klik — sprawdźmy, co jest w środku"],"correct":0,"explanation":"Przestępcy rejestrują domeny łudząco podobne do prawdziwych (tzw. typosquatting): z myślnikami, cyframi, dziwnymi końcówkami (.click, .top, .xyz). Zawsze uważnie czytaj adres w pasku przeglądarki — literówka może kosztować pieniądze.","source":{"name":"CERT Polska — baza wiedzy","url":"https://cert.pl/"}},{"id":"W9","category":"weryfikacja","type":"single","difficulty":2,"question":"Post twierdzi: „Lekarze ukrywają! Ten syrop leczy wszystko!”. Jak reagujesz?","options":["Nie udostępniam; sprawdzam w źródłach medycznych (WHO, ministerstwo zdrowia, lekarz) i weryfikuję u fact-checkerów","Udostępniam natychmiast — to ważne dla zdrowia!","Kupuję syrop, na wszelki wypadek","Wierzę, bo wpis ma dużo udostępnień"],"correct":0,"explanation":"Dezinformacja zdrowotna to element tzw. infodemii (pojęcia WHO): nadmiaru informacji, w tym fałszywych, podczas zagrożeń zdrowotnych. „Wielka tajemnica” i „oni ukrywają” to typowe narracje spiskowe. Zdrowie sprawdzaj w źródłach medycznych, nie w postach z kosmicznymi obietnicami.","source":{"name":"WHO — Infodemic","url":"https://www.who.int/health-topics/infodemic"}},{"id":"W10","category":"weryfikacja","type":"tf","difficulty":1,"question":"Link przesłany przez znajomego jest zawsze bezpieczny, bo znamy nadawcę.","options":["Prawda","Fałsz"],"correct":1,"explanation":"Fałsz. Konta znajomych bywają przejmowane, a sam znajomy mógł dać się nabrać i podać dalej oszustwo w dobrej wierze. Nadawca nie gwarantuje bezpieczeństwa treści — każdy link traktuj tak samo ostrożnie.","source":{"name":"CERT Polska — baza wiedzy","url":"https://cert.pl/"}},{"id":"W11","category":"weryfikacja","type":"single","difficulty":2,"question":"Wiadomość krąży jako „najnowsza” sensacja, ale okazuje się artykułem z 2015 roku. Co pomogło to najłatwiej wykryć?","options":["Sprawdzenie daty publikacji i oryginalnego źródła","Liczba polubień","Długość artykułu","Kolor zdjęcia w nagłówku"],"correct":0,"explanation":"Stare wiadomości są regularnie wskrzeszane jako „najnowsze” (time-shifting). Data publikacji, daty na zdjęciach, wiek dyskusji pod postem — to proste wskaźniki, które warto sprawdzić, zanim coś uznamy za aktualne.","source":{"name":"EUvsDisinfo","url":"https://euvsdisinfo.eu/"}},{"id":"W12","category":"weryfikacja","type":"single","difficulty":2,"question":"Co to jest „infodemia” według Światowej Organizacji Zdrowia (WHO)?","options":["Nadmiar informacji — w tym fałszywych i mylących — podczas zagrożenia zdrowotnego","Choroba przenoszona przez komputery","Epidemia wywołana przez wirusy komputerowe","Nazwa nowego serwisu informacyjnego"],"correct":0,"explanation":"WHO definiuje infodemię jako nadmiar informacji, łącznie z fałszywymi, w środowisku cyfrowym podczas wybuchu choroby. Powoduje zamieszanie i zachowania ryzykowne — dlatego WHO prowadzi zarządzanie infodemią, m.in. budując odporność na dezinformację zdrowotną.","source":{"name":"WHO — Infodemic","url":"https://www.who.int/health-topics/infodemic"}}],"LEVELS":[{"id":"l1","title":"Pierwsze kroki w sieci","difficultyLabel":"łatwy","description":"Podstawy bezpieczeństwa: fake newsy, hasła i pierwsze pułapki oszustów.","questions":["D1","D3","C1","C2","S1","S6","A1","W5"]},{"id":"l2","title":"Fabryka manipulacji","difficultyLabel":"łatwy i średni","description":"Poznaj techniki, którymi manipuluje się twoimi emocjami — od clickbaitu po kozła ofiarnego.","questions":["D2","D4","D5","D6","D7","D8","D12","D13"]},{"id":"l3","title":"Pułapki cyberprzestępców","difficultyLabel":"średni","description":"SMS-y, telefony i maile od oszustów. Naucz się rozpoznawać je, zanim klikniesz.","questions":["S2","S3","S4","S5","S7","S8","S9","C4","C6","C8"]},{"id":"l4","title":"AI: dwie twarze technologii","difficultyLabel":"średni i trudny","description":"Deepfake, klonowanie głosu i unijne zasady AI Act. Technologia, która służy wszystkim.","questions":["A2","A3","A4","A5","A6","A7","A8","A9","A10","A11"]},{"id":"l5","title":"Egzamin Strażnika Prawdy","difficultyLabel":"trudny","description":"Najtrudniejsze wyzwania ze wszystkich dziedzin. Udowodnij, że jesteś mistrzem weryfikacji.","questions":["D9","D10","C3","C5","C7","C9","A12","W1","W3","W9"]}],"MODES":[{"id":"tf","title":"Prawda czy Fałsz","icon":"flag","description":"10 losowych stwierdzeń. Bez presji — bez utraty żyć. Idealne na rozgrzewkę.","lives":null,"rounds":10,"poolType":"tf"},{"id":"scam","title":"Wykryj Oszustwo","icon":"alert","description":"10 wiadomości z realnego życia. Oceń: oszustwo czy bezpieczna? 3 tarcze ochrony.","lives":3,"rounds":10,"poolType":"scam"},{"id":"techniques","title":"Techniki Manipulacji","icon":"megaphone","description":"10 pytań o dezinformację i weryfikację informacji. Poznaj chwyty manipulacji.","lives":3,"rounds":10,"poolType":"techniques"}],"RANKS":[{"min":95,"title":"Mistrz Cyberbezpieczeństwa","text":"Znakomicie! Twoja czujność jest wzorcowa. Podziel się wiedzą z bliskimi — zwłaszcza z tymi, którzy rzadko grają."},{"min":80,"title":"Strażnik Prawdy","text":"Świetny wynik! Prawie nic cię nie zmyli. Jeszcze trochę wprawy i mistrzostwo gotowe."},{"min":60,"title":"As Weryfikacji","text":"Dobra robota! Widzisz większość sztuczek. Wróć do pytań, które sprawiły trudność, i spróbuj ponownie."},{"min":40,"title":"Czujny Internauta","text":"Solidny start! Masz już podstawy — kolejne podejścia wyostrzą twoją czujność."},{"min":0,"title":"Internetowy Nowicjusz","text":"Każdy mistrz zaczynał od zera. Przeczytaj wyjaśnienia przy pytaniach — to najlepsza droga do wzrostu."}],"SOURCES":[{"group":"Cyberbezpieczeństwo w Polsce","items":[{"name":"CERT Polska (NASK) — raport roczny 2024, baza wiedzy, kompendium o hasłach","url":"https://cert.pl/","note":"Narodowy zespół reagowania na incydenty komputerowe. Źródło statystyk o phishingu i oszustwach."},{"name":"CSIRT KNF / CEBrF — ostrzeżenia, „metoda na wnuczka” z deepfake","url":"https://cebrf.knf.gov.pl/metoda-na-wnuczka/","note":"Centrum Edukacji Bankowej i Regulacyjnej Finansów przy KNF."},{"name":"CERT Orange Polska — ostrzeżenia o fałszywych SMS-ach DHL","url":"https://cert.orange.pl/","note":"Zespół bezpieczeństwa operatora Orange Polska."},{"name":"Policja — ostrzeżenia o oszustwach internetowych (OLX, fałszywi kurierzy)","url":"https://policja.pl/","note":"Komunikaty komend głównych i powiatowych o bieżących schematach oszustw."}]},{"group":"Dezinformacja i fact-checking","items":[{"name":"EUvsDisinfo — unijna baza przypadków dezinformacji (od 2015 r.)","url":"https://euvsdisinfo.eu/","note":"Projekt służby dyplomacji UE (East StratCom Task Force). Ponad 19,8 tys. obalonych przypadków."},{"name":"Demagog — polski fact-checking, techniki manipulacji","url":"https://demagog.org.pl/","note":"Analizy i raporty o manipulacji językowej i technikach dezinformacji."},{"name":"NASK — raport „Paradoks spiskowy” (kto wierzy w teorie spiskowe)","url":"https://www.nask.pl/aktualnosci/badania-nie-spiski-raport-nask-o-tym-kto-wierzy-w-teorie-spiskowe","note":"Badania Ośrodka Analizy Dezinformacji NASK."},{"name":"PAP — badanie „Polacy nie dają się nabierać na dezinformację?”","url":"https://www.pap.pl/aktualnosci/badanie-pokolenie-z-i-seniorzy-szczegolnie-narazeni-na-dezinformacje","note":"Wyniki badań o podatności pokoleń na fake newsy."}]},{"group":"Sztuczna inteligencja","items":[{"name":"AI Act — unijne rozporządzenie o sztucznej inteligencji (KE, AI Act Service Desk)","url":"https://ai-act-service-desk.ec.europa.eu/pl","note":"Pełny tekst i objaśnienia przepisów, w tym art. 5 (praktyki zakazane) i art. 50 (przejrzystość)."},{"name":"Europol — „Facing reality? Law enforcement and the challenge of deepfakes”","url":"https://www.europol.europa.eu/cms/sites/default/files/documents/Europol_Innovation_Lab_Facing_Reality_Law_Enforcement_And_The_Challenge_Of_Deepfakes.pdf","note":"Raport Europejskiego Urzędu Policji o technologii deepfake i zagrożeniach."},{"name":"Europol — raport o wpływie ChatGPT i dużych modeli językowych (2023)","url":"https://www.europol.europa.eu/publications-events/publications/2023-redacted-europol-report-impact-of-chatgpt-and-large-language-models-law-enforcement","note":"Analiza wykorzystania (i nadużywania) generatywnej AI."},{"name":"Parlament Europejski (EPRS) — „Information manipulation in the age of generative AI”","url":"https://www.europarl.europa.eu/RegData/etudes/BRIE/2025/779259/EPRS_BRI(2025)779259_EN.pdf","note":"Analiza manipulacji informacją w czasach generatywnej AI."}]},{"group":"Weryfikacja informacji","items":[{"name":"Mike Caulfield — metoda SIFT (The Four Moves)","url":"https://hapgood.us/2019/06/19/sift-the-four-moves/","note":"Skuteczna metoda weryfikacji informacji w czterech krokach."},{"name":"Stanford History Education Group — badania nad lateral reading","url":"https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-study-finds","note":"Badania Wineburga i McGrew nad strategiami fact-checkerów."},{"name":"WHO — Infodemic (infodemia)","url":"https://www.who.int/health-topics/infodemic","note":"Definicja i zarządzanie infodemią wg Światowej Organizacji Zdrowia."},{"name":"MIT News / Science (2018) — „False news spreads faster than the truth”","url":"https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308","note":"Badanie rozprzestrzeniania się fałszywych i prawdziwych wiadomości na Twitterze."}]},{"group":"Inne cytowane","items":[{"name":"CNN — przypadek oszustwa deepfake w Arup (Hongkong, 2024)","url":"https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html","note":"Relacja o stracie ok. 25 mln USD po wideorozmowie z deepfake."},{"name":"DHL — „Uważaj na oszustów” (oficjalne ostrzeżenia)","url":"https://www.dhl.com/pl-pl/home/stopka/uwazaj-na-oszustow.html","note":"Wskazówki operatora logistycznego, jak rozpoznać fałszywe wiadomości „od kuriera”."}]}],"AUTHOR":{"name":"Damian Kita","linktree":"https://linktr.ee/kitadamian"},"GAME_INFO":{"title":"CyberStrażnik","subtitle":"Obrona Prawdy","tagline":"Naucz się rozpoznawać dezinformację, oszustwa w sieci i nadużycia AI — grając."}};
+</script>
+<script>
+// ============================================================
+// CyberStrażnik — silnik audio (Web Audio API)
+// Muzyka w tle i efekty dźwiękowe generowane proceduralnie.
+// Bez plików zewnętrznych: zero pobierania, zero problemów z
+// licencjami, działa offline i na urządzeniach mobilnych (iOS/Android).
+// ============================================================
+
+function midiToFreq(m) {
+  return 440 * Math.pow(2, (m - 69) / 12);
+}
+
+// Spokojna, „cyfrowa” progresja: Am – Fmaj7 – Cmaj – G (klawisze midi)
+const PROGRESSION = [
+  { chord: [57, 60, 64, 71], bass: 33 }, // Am + wysokie A
+  { chord: [53, 57, 60, 69], bass: 29 }, // F
+  { chord: [48, 55, 60, 67], bass: 36 }, // C
+  { chord: [43, 55, 59, 62], bass: 31 }, // G
+];
+
+const CHORD_DURATION = 7.5; // sekundy na akord
+
+class AudioEngine {
+  constructor() {
+    this.ctx = null;
+    this.musicMaster = null;
+    this.sfxMaster = null;
+    this.musicPlaying = false;
+    this.musicTimer = null;
+    this.chordIndex = 0;
+    this.musicEnabled = false;
+    this.sfxEnabled = true;
+    this.started = false;
+  }
+
+  // Kontekst audio można utworzyć dopiero po geście użytkownika (wymóg iOS/Safari)
+  ensureContext() {
+    if (typeof window === 'undefined') return null;
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      this.ctx = new AC();
+      this.musicMaster = this.ctx.createGain();
+      this.musicMaster.gain.value = 0;
+      this.musicMaster.connect(this.ctx.destination);
+      this.sfxMaster = this.ctx.createGain();
+      this.sfxMaster.gain.value = 0.5;
+      this.sfxMaster.connect(this.ctx.destination);
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  }
+
+  // ---------------- MUZYKA W TLE ----------------
+
+  startMusic() {
+    const ctx = this.ensureContext();
+    if (!ctx || !this.musicEnabled || this.musicPlaying) return;
+    this.musicPlaying = true;
+    const now = ctx.currentTime;
+    this.musicMaster.gain.cancelScheduledValues(now);
+    this.musicMaster.gain.setValueAtTime(this.musicMaster.gain.value, now);
+    this.musicMaster.gain.linearRampToValueAtTime(0.16, now + 2.0);
+    this.chordIndex = 0;
+    this.scheduleChord();
+    this.musicTimer = setInterval(() => this.scheduleChord(), CHORD_DURATION * 1000);
+  }
+
+  stopMusic() {
+    if (!this.ctx) return;
+    this.musicPlaying = false;
+    if (this.musicTimer) {
+      clearInterval(this.musicTimer);
+      this.musicTimer = null;
+    }
+    const now = this.ctx.currentTime;
+    this.musicMaster.gain.cancelScheduledValues(now);
+    this.musicMaster.gain.setValueAtTime(this.musicMaster.gain.value, now);
+    this.musicMaster.gain.linearRampToValueAtTime(0.0001, now + 0.8);
+  }
+
+  setMusicEnabled(on) {
+    this.musicEnabled = !!on;
+    if (on) this.startMusic();
+    else this.stopMusic();
+  }
+
+  scheduleChord() {
+    if (!this.musicPlaying || !this.ctx) return;
+    const ctx = this.ctx;
+    const step = PROGRESSION[this.chordIndex % PROGRESSION.length];
+    this.chordIndex += 1;
+    const t0 = ctx.currentTime + 0.05;
+
+    // Miękkie pady: 2 oscylatory na nutę (lekki detune) przez filtr dolnoprzepustowy
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 900;
+    filter.Q.value = 0.4;
+    const chordGain = ctx.createGain();
+    const attack = 2.2;
+    const release = 2.4;
+    chordGain.gain.setValueAtTime(0.0001, t0);
+    chordGain.gain.linearRampToValueAtTime(0.32, t0 + attack);
+    chordGain.gain.setValueAtTime(0.32, t0 + CHORD_DURATION - release);
+    chordGain.gain.linearRampToValueAtTime(0.0001, t0 + CHORD_DURATION);
+    filter.connect(chordGain);
+    chordGain.connect(this.musicMaster);
+
+    step.chord.forEach((m) => {
+      [0, 4].forEach((detune) => {
+        const osc = ctx.createOscillator();
+        osc.type = detune === 0 ? 'sine' : 'triangle';
+        osc.frequency.value = midiToFreq(m);
+        osc.detune.value = detune;
+        osc.connect(filter);
+        osc.start(t0);
+        osc.stop(t0 + CHORD_DURATION + 0.1);
+      });
+    });
+
+    // Delikatny bas
+    const bass = ctx.createOscillator();
+    bass.type = 'sine';
+    bass.frequency.value = midiToFreq(step.bass);
+    const bg = ctx.createGain();
+    bg.gain.setValueAtTime(0.0001, t0);
+    bg.gain.linearRampToValueAtTime(0.22, t0 + 1.2);
+    bg.gain.linearRampToValueAtTime(0.0001, t0 + CHORD_DURATION);
+    bass.connect(bg);
+    bg.connect(this.musicMaster);
+    bass.start(t0);
+    bass.stop(t0 + CHORD_DURATION + 0.1);
+
+    // delikatne dzwonki arpeggio (pentatonika akordu, oktawa wyżej)
+    const arpNotes = step.chord.map((m) => m + 12).concat(step.chord.map((m) => m + 24));
+    const arpCount = 6;
+    for (let i = 0; i < arpCount; i++) {
+      const at = t0 + 1.0 + i * (CHORD_DURATION - 2.5) / arpCount + Math.random() * 0.4;
+      const m = arpNotes[Math.floor(Math.random() * arpNotes.length)];
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = midiToFreq(m);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.linearRampToValueAtTime(0.05, at + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + 1.6);
+      osc.connect(g);
+      g.connect(this.musicMaster);
+      osc.start(at);
+      osc.stop(at + 1.7);
+    }
+  }
+
+  // ---------------- EFEKTY DŹWIĘKOWE ----------------
+
+  setSfxEnabled(on) {
+    this.sfxEnabled = !!on;
+    if (this.sfxMaster && this.ctx) {
+      this.sfxMaster.gain.value = on ? 0.5 : 0;
+    }
+  }
+
+  tone({ freq = 440, type = 'sine', start = 0, dur = 0.15, vol = 0.4, slide = null }) {
+    const ctx = this.ensureContext();
+    if (!ctx || !this.sfxEnabled) return;
+    const t = ctx.currentTime + start;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    if (slide) osc.frequency.exponentialRampToValueAtTime(slide, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g);
+    g.connect(this.sfxMaster);
+    osc.start(t);
+    osc.stop(t + dur + 0.05);
+  }
+
+  play(name) {
+    if (!this.sfxEnabled) return;
+    switch (name) {
+      case 'click':
+        this.tone({ freq: 520, type: 'triangle', dur: 0.09, vol: 0.35, slide: 380 });
+        break;
+      case 'toggle':
+        this.tone({ freq: 660, type: 'sine', dur: 0.06, vol: 0.3 });
+        this.tone({ freq: 880, type: 'sine', start: 0.06, dur: 0.08, vol: 0.3 });
+        break;
+      case 'correct':
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>
+          this.tone({ freq: f, type: 'triangle', start: i * 0.09, dur: 0.28, vol: 0.32 }));
+        break;
+      case 'wrong':
+        this.tone({ freq: 220, type: 'sawtooth', dur: 0.32, vol: 0.22, slide: 150 });
+        this.tone({ freq: 233, type: 'sine', start: 0.05, dur: 0.3, vol: 0.22, slide: 160 });
+        break;
+      case 'shield':
+        this.tone({ freq: 392, type: 'triangle', dur: 0.22, vol: 0.3, slide: 240 });
+        break;
+      case 'levelup':
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) =>
+          this.tone({ freq: f, type: 'triangle', start: i * 0.11, dur: 0.35, vol: 0.3 }));
+        break;
+      case 'gameover':
+        [392, 330, 262].forEach((f, i) =>
+          this.tone({ freq: f, type: 'triangle', start: i * 0.22, dur: 0.4, vol: 0.3 }));
+        break;
+      case 'start':
+        this.tone({ freq: 330, type: 'triangle', dur: 0.12, vol: 0.3 });
+        this.tone({ freq: 494, type: 'triangle', start: 0.1, dur: 0.14, vol: 0.3 });
+        this.tone({ freq: 659, type: 'triangle', start: 0.2, dur: 0.25, vol: 0.32 });
+        break;
+      default:
+        break;
+    }
+  }
+}
+
+// Globalna instancja (singleton) — po stronie klienta
+let engineInstance = null;
+function getAudioEngine() {
+  if (!engineInstance) engineInstance = new AudioEngine();
+  return engineInstance;
+}
+
+</script>
+<script>
+// ============================================================
+// CyberStrażnik: Obrona Prawdy — aplikacja kliencka (vanilla JS)
+// Wersja samodzielna (jeden plik HTML). Port logiki z React/Next.js.
+// Dane gry wstrzykiwane przez window.__GAME_DATA__ (patrz build_standalone.mjs).
+// ============================================================
+(function () {
+  'use strict';
+
+  var D = window.__GAME_DATA__ || {};
+  var CATEGORIES = D.CATEGORIES || {};
+  var QUESTIONS = D.QUESTIONS || [];
+  var LEVELS = D.LEVELS || [];
+  var MODES = D.MODES || [];
+  var RANKS = D.RANKS || [];
+  var SOURCES = D.SOURCES || [];
+  var AUTHOR = D.AUTHOR || {};
+  var GAME_INFO = D.GAME_INFO || {};
+
+  var DIFF_LABELS = { 1: 'poziom: łatwy', 2: 'poziom: średni', 3: 'poziom: trudny' };
+  var QUESTION_MAP = {};
+  QUESTIONS.forEach(function (q) { QUESTION_MAP[q.id] = q; });
+
+  // ---------------- IKONY (feather-style, stroke) ----------------
+  var ICONS = {
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    shieldCheck: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+    shieldX: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 9l6 6M15 9l-6 6"/>',
+    music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    musicOff: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><path d="M18 16a3 3 0 0 0 3 3"/><path d="M2 2l20 20"/>',
+    volume: '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>',
+    volumeOff: '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/>',
+    sun: '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>',
+    moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+    info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    arrowLeft: '<path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>',
+    arrowRight: '<path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>',
+    check: '<path d="M20 6L9 17l-5-5"/>',
+    x: '<path d="M18 6L6 18M6 6l12 12"/>',
+    star: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+    home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+    play: '<path d="M5 3l14 9-14 9V3z"/>',
+    flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+    megaphone: '<path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+    cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>',
+    alert: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    refresh: '<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/>',
+    external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/>',
+    textsize: '<path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/>',
+    award: '<circle cx="12" cy="8" r="7"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/>',
+    lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    send: '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>',
+    zap: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>',
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    chat: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+    video: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M22 8.5l-6 3.5 6 3.5v-7z"/>'
+  };
+
+  function icon(name, size, cls) {
+    size = size || 24;
+    return '<svg class="icon icon-' + (name || 'info') + ' ' + (cls || '') + '" width="' + size +
+      '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      (ICONS[name] || ICONS.info) + '</svg>';
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function starsHtml(count, size) {
+    var out = '<span class="stars">';
+    for (var s = 0; s < 3; s += 1) {
+      out += icon('star', size || 14, s < count ? '' : 'empty');
+    }
+    return out + '</span>';
+  }
+
+  // ---------------- POMOCNICZE ----------------
+  function shuffleArray(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i -= 1) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function buildQuestion(q) {
+    if (q.type === 'single') {
+      var order = shuffleArray(q.options.map(function (_, i) { return i; }));
+      return {
+        id: q.id, category: q.category, type: q.type, difficulty: q.difficulty,
+        question: q.question,
+        options: order.map(function (i) { return q.options[i]; }),
+        correct: order.indexOf(q.correct),
+        explanation: q.explanation, source: q.source,
+        channel: q.channel, from: q.from, subject: q.subject, message: q.message
+      };
+    }
+    return Object.assign({}, q);
+  }
+
+  function maxScoreFor(q) {
+    return 100 + (q.difficulty - 1) * 25 + 50;
+  }
+
+  function loadJSON(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? Object.assign({}, fallback, JSON.parse(raw)) : fallback;
+    } catch (e) { return fallback; }
+  }
+
+  function saveJSON(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* brak localStorage */ }
+  }
+
+  function getRank(pct) {
+    for (var i = 0; i < RANKS.length; i += 1) {
+      if (pct >= RANKS[i].min) return RANKS[i];
+    }
+    return RANKS[RANKS.length - 1];
+  }
+
+  function modePool(mode) {
+    if (mode.poolType === 'tf') return QUESTIONS.filter(function (q) { return q.type === 'tf'; });
+    if (mode.poolType === 'scam') return QUESTIONS.filter(function (q) { return q.type === 'scam'; });
+    return QUESTIONS.filter(function (q) {
+      return (q.category === 'dezinformacja' || q.category === 'weryfikacja') && q.type === 'single';
+    });
+  }
+
+  // ---------------- STAN ----------------
+  var settings = loadJSON('cs_settings', { theme: null, music: false, sfx: true, textLarge: false });
+  if (!settings.theme) {
+    settings.theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  var progress = loadJSON('cs_progress', { unlocked: 0, stars: {}, best: {} });
+
+  var screen = 'home';
+  var session = null;
+  var lastConfig = null;
+  var summary = null;
+  var answered = false;
+  var selectedIndex = -1;
+
+  var engine = (typeof getAudioEngine === 'function') ? getAudioEngine() : null;
+
+  function play(name) { if (engine) engine.play(name); }
+
+  window.addEventListener('pointerdown', function () {
+    if (!engine) return;
+    engine.ensureContext();
+    engine.setSfxEnabled(settings.sfx);
+    if (settings.music) engine.setMusicEnabled(true);
+  }, { once: true });
+
+  function applyHtmlAttrs() {
+    document.documentElement.setAttribute('data-theme', settings.theme);
+    document.documentElement.setAttribute('data-textsize', settings.textLarge ? 'large' : 'normal');
+  }
+
+  function saveSettings() { saveJSON('cs_settings', settings); }
+  function saveProgress() { saveJSON('cs_progress', progress); }
+  applyHtmlAttrs();
+
+  // ---------------- SESJE ----------------
+  function startCampaignLevel(levelIndex) {
+    var level = LEVELS[levelIndex];
+    var questions = level.questions.map(function (id) { return buildQuestion(QUESTION_MAP[id]); });
+    play('start');
+    lastConfig = { type: 'campaign', levelIndex: levelIndex };
+    session = {
+      key: level.id,
+      label: 'Kampania • Poziom ' + (levelIndex + 1) + ': ' + level.title,
+      questions: questions,
+      index: 0, score: 0, lives: 3, livesTotal: 3, streak: 0, bestStreak: 0, correctCount: 0,
+      maxScore: questions.reduce(function (s, q) { return s + maxScoreFor(q); }, 0),
+      levelIndex: levelIndex
+    };
+    answered = false; selectedIndex = -1; screen = 'quiz';
+    render();
+  }
+
+  function startQuickMode(modeKey) {
+    var mode = null;
+    for (var i = 0; i < MODES.length; i += 1) if (MODES[i].id === modeKey) mode = MODES[i];
+    if (!mode) return;
+    var pool = shuffleArray(modePool(mode)).slice(0, mode.rounds);
+    var questions = pool.map(buildQuestion);
+    play('start');
+    lastConfig = { type: 'quick', modeKey: modeKey };
+    session = {
+      key: modeKey,
+      label: 'Tryb: ' + mode.title,
+      questions: questions,
+      index: 0, score: 0, lives: mode.lives, livesTotal: mode.lives,
+      streak: 0, bestStreak: 0, correctCount: 0,
+      maxScore: questions.reduce(function (s, q) { return s + maxScoreFor(q); }, 0),
+      levelIndex: null
+    };
+    answered = false; selectedIndex = -1; screen = 'quiz';
+    render();
+  }
+
+  function finishSession(failedByLives) {
+    var sess = session;
+    var isCampaign = sess.levelIndex !== null;
+    var passed = failedByLives ? false : (isCampaign ? sess.lives > 0 : true);
+    var stars = isCampaign ? (failedByLives ? 0 : sess.lives) : null;
+    summary = {
+      score: sess.score, maxScore: sess.maxScore,
+      correct: sess.correctCount, total: sess.questions.length,
+      bestStreak: sess.bestStreak, stars: stars, passed: passed,
+      failedByLives: failedByLives, sessionLabel: sess.label
+    };
+    session = null;
+    answered = false; selectedIndex = -1;
+    screen = 'results';
+
+    progress.best[sess.key] = Math.max(progress.best[sess.key] || 0, sess.score);
+    if (isCampaign && passed) {
+      progress.stars[LEVELS[sess.levelIndex].id] = Math.max(progress.stars[LEVELS[sess.levelIndex].id] || 0, stars);
+      progress.unlocked = Math.max(progress.unlocked, sess.levelIndex + 1);
+    }
+    saveProgress();
+
+    play(failedByLives ? 'gameover' : (passed ? 'levelup' : 'click'));
+    render();
+  }
+
+  function onAnswer(idx) {
+    if (answered || !session) return;
+    var q = session.questions[session.index];
+    var isCorrect = idx === q.correct;
+    if (isCorrect) {
+      var streak = session.streak + 1;
+      var base = 100 + (q.difficulty - 1) * 25;
+      var bonus = Math.min(streak - 1, 5) * 10;
+      session.streak = streak;
+      session.bestStreak = Math.max(session.bestStreak, streak);
+      session.score += base + bonus;
+      session.correctCount += 1;
+      play('correct');
+    } else {
+      session.streak = 0;
+      if (session.livesTotal !== null) session.lives -= 1;
+      play('wrong');
+    }
+    selectedIndex = idx;
+    answered = true;
+    render();
+  }
+
+  function onNext() {
+    if (!session) return;
+    var livesNow = session.livesTotal === null ? 1 : session.lives;
+    if (livesNow <= 0) { finishSession(true); return; }
+    if (session.index + 1 >= session.questions.length) { finishSession(false); return; }
+    session.index += 1;
+    answered = false; selectedIndex = -1;
+    play('click');
+    render();
+  }
+
+  function onQuit() {
+    play('click');
+    session = null;
+    answered = false; selectedIndex = -1;
+    screen = (lastConfig && lastConfig.type === 'campaign') ? 'levels' : 'home';
+    render();
+  }
+
+  function onRetry() {
+    if (!lastConfig) return;
+    if (lastConfig.type === 'campaign') startCampaignLevel(lastConfig.levelIndex);
+    else startQuickMode(lastConfig.modeKey);
+  }
+
+  function retryAllowsNext() {
+    return !!(lastConfig && lastConfig.type === 'campaign' && summary && summary.passed &&
+      lastConfig.levelIndex + 1 < LEVELS.length);
+  }
+
+  // ---------------- AKCJE UI ----------------
+  function handleAction(act, arg) {
+    switch (act) {
+      case 'home':
+        play('click');
+        session = null; summary = null; screen = 'home';
+        render();
+        break;
+      case 'nav':
+        play('click');
+        screen = arg; render();
+        break;
+      case 'music':
+        settings.music = !settings.music;
+        saveSettings(); applyHtmlAttrs();
+        if (engine) {
+          engine.ensureContext();
+          engine.setMusicEnabled(settings.music);
+        }
+        play('toggle'); render();
+        break;
+      case 'sfx':
+        settings.sfx = !settings.sfx;
+        saveSettings();
+        if (engine) { engine.ensureContext(); engine.setSfxEnabled(settings.sfx); }
+        if (settings.sfx) play('toggle');
+        render();
+        break;
+      case 'theme':
+        settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
+        saveSettings(); applyHtmlAttrs();
+        play('toggle'); render();
+        break;
+      case 'textsize':
+        settings.textLarge = !settings.textLarge;
+        saveSettings(); applyHtmlAttrs();
+        play('toggle'); render();
+        break;
+      case 'level':
+        startCampaignLevel(parseInt(arg, 10));
+        break;
+      case 'mode':
+        startQuickMode(arg);
+        break;
+      case 'answer':
+        onAnswer(parseInt(arg, 10));
+        break;
+      case 'next':
+        onNext();
+        break;
+      case 'quit':
+        onQuit();
+        break;
+      case 'retry':
+        onRetry();
+        break;
+      case 'nextlevel':
+        if (lastConfig) startCampaignLevel(lastConfig.levelIndex + 1);
+        break;
+      default:
+        break;
+    }
+  }
+
+  // ---------------- SZABLONY EKRANÓW ----------------
+  function topbarHtml() {
+    return '' +
+      '<header class="topbar">' +
+        '<button class="brand" data-act="home" aria-label="CyberStrażnik — strona główna">' +
+          '<span class="brand-mark">' + icon('shieldCheck', 30) + '</span>' +
+          '<span>CyberStrażnik<small>Obrona Prawdy</small></span>' +
+        '</button>' +
+        '<div class="settings">' +
+          '<button class="icon-btn' + (settings.music ? ' active' : '') + '" data-act="music"' +
+            ' aria-pressed="' + settings.music + '"' +
+            ' aria-label="' + (settings.music ? 'Wyłącz muzykę w tle' : 'Włącz muzykę w tle') + '"' +
+            ' title="' + (settings.music ? 'Wyłącz muzykę' : 'Włącz muzykę') + '">' +
+            icon(settings.music ? 'music' : 'musicOff', 20) + '</button>' +
+          '<button class="icon-btn' + (settings.sfx ? ' active' : '') + '" data-act="sfx"' +
+            ' aria-pressed="' + settings.sfx + '"' +
+            ' aria-label="' + (settings.sfx ? 'Wyłącz efekty dźwiękowe' : 'Włącz efekty dźwiękowe') + '"' +
+            ' title="' + (settings.sfx ? 'Wyłącz dźwięki' : 'Włącz dźwięki') + '">' +
+            icon(settings.sfx ? 'volume' : 'volumeOff', 20) + '</button>' +
+          '<button class="icon-btn' + (settings.theme === 'dark' ? ' active' : '') + '" data-act="theme"' +
+            ' aria-label="' + (settings.theme === 'dark' ? 'Przełącz na tryb jasny' : 'Przełącz na tryb ciemny') + '"' +
+            ' title="' + (settings.theme === 'dark' ? 'Tryb jasny' : 'Tryb ciemny') + '">' +
+            icon(settings.theme === 'dark' ? 'sun' : 'moon', 20) + '</button>' +
+          '<button class="icon-btn' + (settings.textLarge ? ' active' : '') + '" data-act="textsize"' +
+            ' aria-pressed="' + settings.textLarge + '"' +
+            ' aria-label="' + (settings.textLarge ? 'Zmniejsz tekst' : 'Powiększ tekst') + '"' +
+            ' title="' + (settings.textLarge ? 'Normalny rozmiar tekstu' : 'Duży rozmiar tekstu') + '">' +
+            icon('textsize', 20) + '</button>' +
+        '</div>' +
+      '</header>';
+  }
+
+  function footerHtml() {
+    return '' +
+      '<footer class="footer">' +
+        '<span>Gra edukacyjna „CyberStrażnik: Obrona Prawdy” • Autor: ' +
+          '<a href="' + esc(AUTHOR.linktree) + '" target="_blank" rel="noopener noreferrer">' + esc(AUTHOR.name) + '</a>' +
+        '</span>' +
+        '<span class="footer-note">Treści oparte na zweryfikowanych źródłach (stan: grudzień 2026) — lista w zakładce „Źródła wiedzy”.</span>' +
+      '</footer>';
+  }
+
+  function backRowHtml(target) {
+    return '<div class="back-row"><button class="btn btn-secondary" data-act="nav" data-arg="' + target + '">' +
+      icon('arrowLeft', 18) + ' Wróć</button></div>';
+  }
+
+  function homeHtml() {
+    var campaignDone = LEVELS.filter(function (l) { return (progress.stars[l.id] || 0) > 0; }).length;
+    var html = '' +
+      '<section class="hero">' +
+        '<div class="hero-icon">' + icon('shieldCheck', 54) + '</div>' +
+        '<h1>CyberStrażnik: <span>Obrona Prawdy</span></h1>' +
+        '<p>' + esc(GAME_INFO.tagline) + '</p>' +
+        '<div class="badge-row">' +
+          '<span class="badge">' + icon('award', 15) + ' Edukacja i rozrywka</span>' +
+          '<span class="badge">' + icon('user', 15) + ' Dla każdego wieku</span>' +
+          '<span class="badge">' + icon('phone', 15) + ' Komputer i telefon</span>' +
+          '<span class="badge">' + icon('moon', 15) + ' Tryb ciemny</span>' +
+        '</div>' +
+      '</section>' +
+      '<div class="menu-grid">' +
+        '<button class="menu-btn" data-act="nav" data-arg="levels">' +
+          '<span class="menu-title">' + icon('play', 22) + ' Kampania: 5 poziomów</span>' +
+          '<p>Od pierwszych kroków w sieci aż do egzaminu Strażnika Prawdy. Zdobądź gwiazdki i odblokuj kolejne wyzwania.</p>' +
+          '<span class="menu-tag">' +
+            (campaignDone > 0 ? 'Ukończone poziomy: ' + campaignDone + '/' + LEVELS.length : 'Przygoda czeka') +
+          '</span>' +
+        '</button>';
+    MODES.forEach(function (m) {
+      var best = progress.best[m.id];
+      html += '<button class="menu-btn" data-act="mode" data-arg="' + m.id + '">' +
+        '<span class="menu-title">' + icon(m.icon, 22) + ' ' + esc(m.title) + '</span>' +
+        '<p>' + esc(m.description) + '</p>' +
+        '<span class="menu-tag">' + (best ? 'Twój rekord: ' + best + ' pkt' : m.rounds + ' pytań') + '</span>' +
+      '</button>';
+    });
+    html += '</div>' +
+      '<div class="btn-row">' +
+        '<button class="btn btn-secondary" data-act="nav" data-arg="howto">' + icon('info', 18) + ' Jak grać</button>' +
+        '<button class="btn btn-secondary" data-act="nav" data-arg="sources">' + icon('book', 18) + ' Źródła wiedzy</button>' +
+        '<button class="btn btn-secondary" data-act="nav" data-arg="about">' + icon('user', 18) + ' O autorze</button>' +
+      '</div>';
+    return html;
+  }
+
+  function howtoHtml() {
+    return backRowHtml('home') +
+      '<section class="card prose">' +
+        '<h2 class="screen-title">' + icon('info', 26) + ' Jak grać</h2>' +
+        '<h3>Tryby gry</h3>' +
+        '<ul>' +
+          '<li><strong>Kampania</strong> — 5 poziomów po 8-10 pytań. Masz 3 tarcze ochrony. Zła odpowiedź kosztuje jedną tarczę. Ukończ poziom z trzema tarczami, by zdobyć 3 gwiazdki.</li>' +
+          '<li><strong>Prawda czy Fałsz</strong> — 10 losowych stwierdzeń, bez utraty tarcz. Idealny trening bez presji.</li>' +
+          '<li><strong>Wykryj Oszustwo</strong> — zobaczysz wiadomość (SMS, e-mail, telefon). Zdecyduj: oszustwo czy bezpieczna? Po każdej odpowiedzi poznasz sygnały ostrzegawcze.</li>' +
+          '<li><strong>Techniki Manipulacji</strong> — test wiedzy o chytrościach manipulatorów i metodach weryfikacji informacji.</li>' +
+        '</ul>' +
+        '<h3>Punktacja</h3>' +
+        '<ul>' +
+          '<li>Podstawa: 100 pkt za poprawną odpowiedź (trudniejsze pytania dają więcej).</li>' +
+          '<li>Seria poprawnych odpowiedzi zwiększa premię — do +50 pkt.</li>' +
+          '<li>Po każdym pytaniu zobaczysz wyjaśnienie i rzetelne źródło, z którego pochodzi fakt.</li>' +
+        '</ul>' +
+        '<h3>Trzy reguły Strażnika Prawdy</h3>' +
+        '<ul>' +
+          '<li><strong>ZATRZYMAJ SIĘ.</strong> Nie klikaj i nie udostępniaj pod wpływem emocji.</li>' +
+          '<li><strong>SPRAWDŹ.</strong> Źródło, datę, autora — w kilku niezależnych miejscach.</li>' +
+          '<li><strong>POTWIERDŹ.</strong> Ważne sprawy (zwłaszcza pieniądze!) potwierdzaj drugim kanałem.</li>' +
+        '</ul>' +
+        '<h3>Wskazówki</h3>' +
+        '<ul>' +
+          '<li>W prawym górnym rogu włączysz muzykę, dźwięki, tryb ciemny i duży tekst.</li>' +
+          '<li>W grze nie ma limitu czasu — czytaj spokojnie, tak jak lubisz.</li>' +
+          '<li>Wróć do źródła każdego pytania — wszystkie linki znajdziesz w zakładce „Źródła wiedzy”.</li>' +
+        '</ul>' +
+      '</section>';
+  }
+
+  function sourcesHtml() {
+    var html = backRowHtml('home') +
+      '<section class="card prose">' +
+        '<h2 class="screen-title">' + icon('book', 26) + ' Źródła wiedzy</h2>' +
+        '<p>Wszystkie fakty, liczby i przykłady w grze pochodzą ze zweryfikowanych, oficjalnych ' +
+        'źródeł — według stanu na grudzień 2026 r. (a tam, gdzie dotyczy — na datę publikacji ' +
+        'danego raportu). Tam, gdzie brakowało danych, <strong>nie wymyślaliśmy ich</strong> — ' +
+        'pytanie po prostu nie trafiło do gry. Pamiętaj: metody oszustów zmieniają się ' +
+        'szybko, dlatego bieżące ostrzeżenia zawsze sprawdzaj u źródła.</p>';
+    SOURCES.forEach(function (group) {
+      html += '<div class="source-group"><h3>' + icon('shield', 20) + ' ' + esc(group.group) + '</h3>';
+      group.items.forEach(function (s) {
+        html += '<div class="source-item">' +
+          '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' +
+            icon('external', 15) + ' ' + esc(s.name) + '</a>' +
+          '<p>' + esc(s.note) + '</p>' +
+        '</div>';
+      });
+      html += '</div>';
+    });
+    html += '<div class="skip-note" style="margin-top:1rem;"><strong>Ważne:</strong> statystyki ' +
+      '(np. liczby zgłoszeń do CERT Polska) zmieniają się co rok — w grze podajemy te z raportów ' +
+      'źródłowych, na które linkujemy powyżej.</div>' +
+      '</section>';
+    return html;
+  }
+
+  function aboutHtml() {
+    return backRowHtml('home') +
+      '<section class="card prose">' +
+        '<h2 class="screen-title">' + icon('user', 26) + ' O autorze i o grze</h2>' +
+        '<div class="about-author">' +
+          '<div class="author-avatar">DK</div>' +
+          '<div>' +
+            '<div class="author-name">' + esc(AUTHOR.name) + '</div>' +
+            '<div class="author-links">' +
+              '<a class="chip-link" href="' + esc(AUTHOR.linktree) + '" target="_blank" rel="noopener noreferrer">' +
+                icon('external', 15) + ' linktr.ee/kitadamian</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<h3>Po co ta gra?</h3>' +
+        '<p>Dezinformacja, oszustwa internetowe i nadużycia sztucznej inteligencji dotykają każdego — ' +
+        'niezależnie od wieku. Gra powstała z myślą o wszystkich: dzieciach, dorosłych ' +
+        'i seniorach, którzy są codziennie bombardowani wiadomościami „pilnie wymagającymi” ' +
+        'reakcji. Łączy trzy funkcje: <strong>rozrywkę</strong> (wyzwania, punktacja, gwiazdki), ' +
+        '<strong>informację</strong> (prawdziwe liczby i przykłady) i <strong>edukację</strong> ' +
+        '(każde pytanie tłumaczy „dlaczego” i podaje rzetelne źródło).</p>' +
+        '<p>Sztuczna inteligencja to ważny wątek gry — bo ta sama technologia, która wspiera ' +
+        'medycynę i edukację, bywa nadużywana do klonowania głosów, deepfake\u2019ów i masowej ' +
+        'produkcji fałszywych treści. Umiejętność rozróżnienia jednego od drugiego to dziś ' +
+        'element podstawowej cyberhigieny.</p>' +
+        '<h3>Muzyka i grafika</h3>' +
+        '<p>Muzyka w tle i wszystkie efekty dźwiękowe są generowane proceduralnie ' +
+        'w przeglądarce (Web Audio API) — nie zawierają żadnych materiałów zewnętrznych. ' +
+        'Możesz je w każdej chwili wyłączyć przyciskami w prawym górnym rogu.</p>' +
+        '<h3>Podziękowania</h3>' +
+        '<p>Dziękuję instytucjom i redakcjom, których publiczne raporty i ostrzeżenia ' +
+        'posłużyły do stworzenia treści gry — pełną listę znajdziesz w zakładce ' +
+        '„Źródła wiedzy”. Jeśli gra nauczyła cię choć jednej nowej zasady bezpieczeństwa, ' +
+        'przekaż ją dalej — komuś bliskiemu. Najlepsza obrona przed dezinformacją ' +
+        'to rozmowa.</p>' +
+      '</section>';
+  }
+
+  function levelsHtml() {
+    var html = backRowHtml('home') +
+      '<section class="card">' +
+        '<h2 class="screen-title">' + icon('play', 24) + ' Kampania Strażnika</h2>' +
+        '<p class="hint-text" style="text-align:left;margin-bottom:1rem;">Ukończ poziom (zachowaj przynajmniej jedną tarczę), aby odblokować kolejny.</p>' +
+        '<div class="level-list">';
+    LEVELS.forEach(function (level, i) {
+      var unlocked = i <= progress.unlocked;
+      var stars = progress.stars[level.id] || 0;
+      var best = progress.best[level.id] || 0;
+      html += '<button class="level-btn" data-act="level" data-arg="' + i + '"' + (unlocked ? '' : ' disabled') + '>' +
+        '<span class="level-num">' + (unlocked ? (i + 1) : icon('lock', 20)) + '</span>' +
+        '<span class="level-info">' +
+          '<h3>' + esc(level.title) + '</h3>' +
+          '<p>' + esc(level.description) + '</p>' +
+          '<span class="level-meta">' +
+            '<span>' + level.questions.length + ' pytań</span><span>•</span>' +
+            '<span>' + esc(level.difficultyLabel) + '</span>' +
+            starsHtml(stars, 14) +
+            (best > 0 ? '<span>•</span><span>rekord: ' + best + ' pkt</span>' : '') +
+          '</span>' +
+        '</span>' +
+        icon('arrowRight', 20) +
+      '</button>';
+    });
+    html += '</div></section>';
+    return html;
+  }
+
+  function quizHtml() {
+    var sess = session;
+    var q = sess.questions[sess.index];
+    var total = sess.questions.length;
+    var cat = CATEGORIES[q.category] || { short: '', icon: 'info' };
+    var pct = Math.round((sess.index / total) * 100);
+
+    var html = '<div class="back-row"><button class="btn btn-secondary" data-act="quit">' +
+      icon('x', 18) + ' Zakończ</button></div>' +
+      '<section class="card" style="display:flex;flex-direction:column;gap:1rem;">' +
+        '<div class="quiz-header">' +
+          '<span class="quiz-progress-label">Pytanie ' + (sess.index + 1) + ' z ' + total + ' • ' + sess.score + ' pkt</span>' +
+          '<span style="display:flex;gap:1rem;align-items:center;">' +
+            (sess.streak >= 2 ? '<span class="streak">' + icon('zap', 16) + ' seria: ' + sess.streak + '</span>' : '');
+    if (sess.livesTotal !== null) {
+      html += '<span class="lives" aria-label="Pozostałe tarcze: ' + sess.lives + '">';
+      for (var i = 0; i < sess.livesTotal; i += 1) {
+        html += icon('shield', 20, i < sess.lives ? '' : 'lost');
+      }
+      html += '</span>';
+    }
+    html += '</span></div>' +
+      '<div class="progressbar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100">' +
+        '<div style="width:' + pct + '%"></div></div>' +
+      '<span class="category-chip">' + icon(cat.icon, 16) + ' ' + esc(cat.short) + '</span>' +
+      '<span class="difficulty">' + (DIFF_LABELS[q.difficulty] || '') + '</span>' +
+      '<h2 class="question-text">' + esc(q.question) + '</h2>';
+
+    if (q.type === 'scam') {
+      html += '<div class="message-card">' +
+        '<div class="message-head">' + icon('phone', 16) + ' <span>' + esc(q.channel) + '</span>' +
+        '<span class="message-sender">od: ' + esc(q.from) + '</span></div>' +
+        (q.subject ? '<div class="message-subject">Temat: ' + esc(q.subject) + '</div>' : '') +
+        '<div class="message-bubble">' + esc(q.message) + '</div>' +
+      '</div>';
+    }
+
+    html += '<div class="options' + (q.options.length === 2 ? ' two-col' : '') + '">';
+    q.options.forEach(function (opt, i) {
+      var cls = 'option-btn';
+      if (answered) {
+        if (i === q.correct) cls += ' correct';
+        else if (i === selectedIndex) cls += ' wrong';
+        else cls += ' dimmed';
+      }
+      var keyIcon;
+      if (answered && i === q.correct) keyIcon = icon('check', 16);
+      else if (answered && i === selectedIndex) keyIcon = icon('x', 16);
+      else keyIcon = String.fromCharCode(65 + i);
+      html += '<button class="' + cls + '" data-act="answer" data-arg="' + i + '"' +
+        (answered ? ' disabled' : '') + '>' +
+        '<span class="option-key">' + keyIcon + '</span>' + esc(opt) + '</button>';
+    });
+    html += '</div>';
+
+    if (answered) {
+      var good = selectedIndex === q.correct;
+      html += '<div class="feedback ' + (good ? 'good' : 'bad') + '">' +
+        '<div class="feedback-title">' + icon(good ? 'shieldCheck' : 'shieldX', 22) + ' ' +
+          (good ? 'Dobra odpowiedź! Tarcza ocalała.'
+            : (q.type === 'scam' ? 'Niestety — to była pułapka. Poczytaj sygnały ostrzegawcze:'
+              : 'Niestety, to nie ta odpowiedź. Poczytaj wyjaśnienie:')) +
+        '</div>' +
+        '<p>' + esc(q.explanation) + '</p>' +
+        '<div class="source-box">' + icon('book', 15) +
+          '<span>Źródło: <a href="' + esc(q.source.url) + '" target="_blank" rel="noopener noreferrer">' +
+            esc(q.source.name) + '</a></span>' +
+        '</div>' +
+        '<button class="btn btn-primary" data-act="next" style="align-self:flex-end;">Dalej ' +
+          icon('arrowRight', 18) + '</button>' +
+      '</div>';
+    }
+
+    html += '</section>';
+    return html;
+  }
+
+  function resultsHtml() {
+    var s = summary;
+    var pct = s.maxScore > 0 ? Math.round((s.score / s.maxScore) * 100) : 0;
+    var rank = getRank(pct);
+    var html = '<section class="card results">' +
+      icon(s.passed ? 'award' : 'shieldX', 52, 'rank-icon') +
+      '<h2>' + (s.failedByLives ? 'Tarcze wyczerpane!' : (s.passed ? 'Poziom ukończony!' : 'Koniec rundy')) + '</h2>';
+    if (s.failedByLives) {
+      html += '<p class="rank-sub">Nie martw się — nawet Strażnikom zdarza się stracić tarczę. ' +
+        'Przeczytaj wyjaśnienia i spróbuj jeszcze raz. Każda próba to nowa wiedza.</p>';
+    } else {
+      html += '<p class="rank-sub"><strong>Twoja ranga: ' + esc(rank.title) + '.</strong> ' + esc(rank.text) + '</p>';
+      if (s.stars !== null) html += starsHtml(s.stars, 26);
+    }
+    html += '<div><div class="score-big">' + s.score + ' pkt</div>' +
+      '<div class="score-sub">' + pct + '% maksymalnego wyniku • ' + s.correct + '/' + s.total + ' poprawnych odpowiedzi</div></div>' +
+      '<div class="stats-grid">' +
+        '<div class="stat-box"><div class="stat-num">' + s.correct + '</div><div class="stat-label">poprawne odpowiedzi</div></div>' +
+        '<div class="stat-box"><div class="stat-num">' + s.bestStreak + '</div><div class="stat-label">najdłuższa seria</div></div>' +
+        '<div class="stat-box"><div class="stat-num">' + pct + '%</div><div class="stat-label">wynik</div></div>' +
+      '</div>' +
+      '<p class="hint-text">' + esc(s.sessionLabel) + '</p>' +
+      '<div class="btn-row" style="margin-top:0.5rem;">';
+    if (retryAllowsNext()) {
+      html += '<button class="btn btn-primary" data-act="nextlevel">Następny poziom ' + icon('arrowRight', 18) + '</button>';
+    }
+    html += '<button class="btn btn-secondary" data-act="retry">' + icon('refresh', 18) + ' Zagraj ponownie</button>' +
+      '<button class="btn btn-secondary" data-act="nav" data-arg="home">' + icon('home', 18) + ' Strona główna</button>' +
+      '</div></section>';
+    return html;
+  }
+
+  // ---------------- RENDER ----------------
+  function render() {
+    var mainHtml = '';
+    switch (screen) {
+      case 'home': mainHtml = homeHtml(); break;
+      case 'howto': mainHtml = howtoHtml(); break;
+      case 'sources': mainHtml = sourcesHtml(); break;
+      case 'about': mainHtml = aboutHtml(); break;
+      case 'levels': mainHtml = levelsHtml(); break;
+      case 'quiz': mainHtml = session ? quizHtml() : homeHtml(); break;
+      case 'results': mainHtml = summary ? resultsHtml() : homeHtml(); break;
+      default: mainHtml = homeHtml();
+    }
+    document.getElementById('app').innerHTML =
+      '<div class="app-shell">' + topbarHtml() + '<main>' + mainHtml + '</main>' + footerHtml() + '</div>';
+  }
+
+  // Delegacja zdarzeń — jeden słuchacz na całą aplikację
+  document.getElementById('app').addEventListener('click', function (e) {
+    var el = e.target;
+    while (el && el !== this && !el.getAttribute('data-act')) el = el.parentElement;
+    if (!el || el === this) return;
+    handleAction(el.getAttribute('data-act'), el.getAttribute('data-arg'));
+  });
+
+  render();
+})();
+
+</script>
+</body>
+</html>
